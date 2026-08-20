@@ -1,0 +1,1929 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Caderno de Bancada · Eletroquímica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400..600;1,400..600&display=swap">
+
+<style>
+/* ═══════════════════════════════════════════════════════════
+   CADERNO DE BANCADA — ELETROQUÍMICA
+   Cleyton · Gustavo Ramos · Davi Freitas · Guilherme Bruno
+
+   O site é o caderno de laboratório da equipe:
+     papel quadriculado, margem furada com linha vermelha,
+     fita crepe segurando as folhas, carimbo de número,
+     título à mão em caneta azul, correção em vermelho,
+     marca-texto amarelo e mancha de reagente no canto.
+   Nada de card genérico: tudo aqui é objeto de bancada.
+   ═══════════════════════════════════════════════════════════ */
+
+:root{
+  /* papel */
+  --paper:   #EDE4CF;
+  --paper-2: #F7F1E2;
+  --paper-3: #E1D6BB;
+  /* grafite */
+  --ink:     #241F17;
+  --ink-2:   #4E4634;
+  --ink-3:   #8A7F66;
+  --line:    rgba(36,31,23,.30);
+  --line-2:  rgba(36,31,23,.14);
+  /* quadriculado e sujeira de bancada */
+  --grid:    rgba(58,96,140,.15);
+  --grid-2:  rgba(58,96,140,.28);
+  --stain:   rgba(150,105,45,.10);
+  --hole:    rgba(36,31,23,.34);
+  /* caneta azul = redução, cátodo, polo + */
+  --blue:    #1C3F8C;
+  --blue-ink:#1B3A80;
+  --blue-soft: rgba(28,63,140,.10);
+  /* caneta vermelha / óxido = oxidação, ânodo, polo − */
+  --rust:    #A5361D;
+  --rust-ink:#94301A;
+  --rust-soft: rgba(165,54,29,.10);
+  /* folha de abertura */
+  --hero:    #F7F1E2;
+  --hero-ink:#1C3F8C;
+  --hero-dim:rgba(28,63,140,.52);
+  /* material de escritório */
+  --tape:      rgba(216,192,124,.62);
+  --tape-edge: rgba(150,126,64,.34);
+  --marker:    rgba(240,214,86,.62);
+  --postit:    #F2E28C;
+  --postit-ink:#3A3216;
+  --postit-dim:rgba(58,50,22,.72);
+  --lcd:       #C3D2A6;
+  --lcd-ink:   #1D2A16;
+  --paper-lift: 0 1px 0 rgba(255,255,255,.45), 0 12px 26px -18px rgba(36,31,23,.75);
+  --squiggle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9'><path d='M2 6 Q 18 1.5 34 5.5 T 66 5.5 T 98 5 T 118 6' fill='none' stroke='%23A5361D' stroke-width='2.1' stroke-linecap='round' opacity='.8'/></svg>");
+
+  --f-hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  --f-type: "Courier Prime", ui-monospace, Consolas, "Courier New", monospace;
+  --f-body: "Lora", Georgia, "Times New Roman", serif;
+  --f-disp: var(--f-hand);
+  --f-mono: var(--f-type);
+
+  --bar: 3.4rem;
+  --pad: clamp(1.1rem, 4vw, 3.4rem);
+  --q1: 21px;    /* quadrícula de 5 mm */
+  --q5: 105px;   /* linha reforçada a cada 25 mm */
+}
+
+/* ---- o mesmo caderno sob a luminária da bancada ---- */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:   #14120E;
+    --paper-2: #1C1913;
+    --paper-3: #26211A;
+    --ink:     #EFE7D3;
+    --ink-2:   #C2B79C;
+    --ink-3:   #8E846C;
+    --line:    rgba(239,231,211,.26);
+    --line-2:  rgba(239,231,211,.12);
+    --grid:    rgba(146,182,220,.09);
+    --grid-2:  rgba(146,182,220,.19);
+    --stain:   rgba(196,152,84,.07);
+    --hole:    rgba(0,0,0,.6);
+    --blue:    #8FB6FF;
+    --blue-ink:#A7C6FF;
+    --blue-soft: rgba(143,182,255,.14);
+    --rust:    #E4805C;
+    --rust-ink:#EE9673;
+    --rust-soft: rgba(228,128,92,.15);
+    --hero:    #1C1913;
+    --hero-ink:#A7C6FF;
+    --hero-dim:rgba(167,198,255,.55);
+    --tape:      rgba(216,192,124,.20);
+    --tape-edge: rgba(216,192,124,.30);
+    --marker:    rgba(240,214,86,.24);
+    --postit:    #2F2A12;
+    --postit-ink:#F2E8BE;
+    --postit-dim:rgba(242,232,190,.66);
+    --lcd:       #7E9268;
+    --lcd-ink:   #0E1509;
+    --paper-lift: 0 1px 0 rgba(255,255,255,.05), 0 14px 30px -18px rgba(0,0,0,.95);
+    --squiggle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9'><path d='M2 6 Q 18 1.5 34 5.5 T 66 5.5 T 98 5 T 118 6' fill='none' stroke='%23E4805C' stroke-width='2.1' stroke-linecap='round' opacity='.85'/></svg>");
+  }
+}
+
+:root[data-theme="dark"]{
+  --paper:   #14120E;
+  --paper-2: #1C1913;
+  --paper-3: #26211A;
+  --ink:     #EFE7D3;
+  --ink-2:   #C2B79C;
+  --ink-3:   #8E846C;
+  --line:    rgba(239,231,211,.26);
+  --line-2:  rgba(239,231,211,.12);
+  --grid:    rgba(146,182,220,.09);
+  --grid-2:  rgba(146,182,220,.19);
+  --stain:   rgba(196,152,84,.07);
+  --hole:    rgba(0,0,0,.6);
+  --blue:    #8FB6FF;
+  --blue-ink:#A7C6FF;
+  --blue-soft: rgba(143,182,255,.14);
+  --rust:    #E4805C;
+  --rust-ink:#EE9673;
+  --rust-soft: rgba(228,128,92,.15);
+  --hero:    #1C1913;
+  --hero-ink:#A7C6FF;
+  --hero-dim:rgba(167,198,255,.55);
+  --tape:      rgba(216,192,124,.20);
+  --tape-edge: rgba(216,192,124,.30);
+  --marker:    rgba(240,214,86,.24);
+  --postit:    #2F2A12;
+  --postit-ink:#F2E8BE;
+  --postit-dim:rgba(242,232,190,.66);
+  --lcd:       #7E9268;
+  --lcd-ink:   #0E1509;
+  --paper-lift: 0 1px 0 rgba(255,255,255,.05), 0 14px 30px -18px rgba(0,0,0,.95);
+  --squiggle: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='9' viewBox='0 0 120 9'><path d='M2 6 Q 18 1.5 34 5.5 T 66 5.5 T 98 5 T 118 6' fill='none' stroke='%23E4805C' stroke-width='2.1' stroke-linecap='round' opacity='.85'/></svg>");
+}
+
+*{ box-sizing:border-box; }
+
+/* ─────────── A FOLHA ─────────── */
+html{ background:var(--paper); }
+body{
+  margin:0; color:var(--ink);
+  font-family:var(--f-body); font-size:17px; line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(190px 140px at 86% 9%, var(--stain), transparent 70%),
+    radial-gradient(150px 115px at 6% 58%, var(--stain), transparent 72%),
+    linear-gradient(var(--grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-2) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, var(--q5) var(--q5), var(--q5) var(--q5), var(--q1) var(--q1), var(--q1) var(--q1);
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat, repeat;
+  background-attachment: fixed, fixed, scroll, scroll, scroll, scroll;
+}
+
+/* ─────────── ABAS DO CADERNO ─────────── */
+.bar{
+  position:sticky; top:0; z-index:60;
+  background:var(--paper-2);
+  border-bottom:2px solid var(--ink);
+  box-shadow:0 7px 16px -14px rgba(36,31,23,.9);
+  display:flex; align-items:stretch; height:var(--bar);
+}
+.bar-id{
+  display:flex; align-items:center; gap:.5rem;
+  padding:0 1rem; border-right:1px solid var(--line);
+  font-family:var(--f-hand); font-size:1.3rem; line-height:1;
+  letter-spacing:0; text-transform:none; color:var(--blue-ink);
+  white-space:nowrap; transform:rotate(-1.4deg);
+}
+.ch-list{ display:flex; overflow-x:auto; flex:1; scrollbar-width:none; }
+.ch-list::-webkit-scrollbar{ display:none; }
+.ch-link{
+  flex:0 0 auto; display:flex; align-items:center; gap:.45rem;
+  padding:0 .95rem; text-decoration:none; color:var(--ink-2);
+  border-right:1px dashed var(--line-2);
+  font-family:var(--f-type); font-size:.68rem; letter-spacing:.09em;
+  text-transform:uppercase; white-space:nowrap;
+  transition:background .14s linear, color .14s linear;
+}
+.ch-link i{ font-style:normal; color:var(--ink-3); }
+.ch-link:hover{ background:var(--paper-3); color:var(--ink); }
+.ch-link[aria-current="page"]{
+  color:var(--ink); font-weight:700;
+  background-image:linear-gradient(transparent 16%, var(--marker) 16%, var(--marker) 84%, transparent 84%);
+  box-shadow:inset 0 -3px 0 var(--rust);
+}
+.ch-link[aria-current="page"] i{ color:var(--rust-ink); }
+.keys{
+  display:flex; align-items:center; gap:.35rem; padding:0 .9rem;
+  border-left:1px solid var(--line);
+  font-family:var(--f-type); font-size:.62rem; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--ink-3); white-space:nowrap;
+}
+.keys kbd{
+  font-family:var(--f-type); font-size:.66rem;
+  border:1px solid var(--line); border-bottom-width:2px;
+  padding:.05rem .32rem; color:var(--ink-2); background:var(--paper);
+}
+
+/* ─────────── MARGEM FURADA + LINHA VERMELHA ─────────── */
+.trace{
+  position:fixed; left:0; top:var(--bar); bottom:0; width:2.3rem;
+  z-index:20; pointer-events:none;
+  background:linear-gradient(90deg, rgba(36,31,23,.05), transparent 72%);
+  border-right:1.5px solid rgba(165,54,29,.42);
+}
+.trace::before{
+  content:""; position:absolute; left:.8rem; top:0; bottom:0; width:15px;
+  background-image:radial-gradient(circle at 50% 50%, var(--hole) 0 6px, rgba(255,255,255,.22) 6.5px, transparent 7.5px);
+  background-size:15px 128px; background-repeat:repeat-y; background-position:0 46px;
+}
+/* marcador de posição, tipo fita de leitura */
+.trace-dot{
+  position:absolute; right:-5px; width:10px; height:22px; margin-top:-11px;
+  background:var(--rust); transform:translateY(-50%);
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
+}
+.trace-pct{
+  position:absolute; left:50%; transform:translate(-50%,-50%) rotate(-90deg);
+  margin-top:2.4rem; font-family:var(--f-type); font-size:.58rem;
+  letter-spacing:.1em; color:var(--ink-3); white-space:nowrap;
+}
+
+/* ─────────── PÁGINAS ─────────── */
+.ch{ display:none; }
+.ch.on{ display:block; }
+.sheet{ max-width:1200px; margin:0 auto; padding:0 var(--pad); }
+.rule-t{ border-top:2px solid var(--ink); }
+
+/* ---- capa de cada caderno ---- */
+.cover{ padding:clamp(2.2rem,5vw,3.6rem) 0 0; }
+.cover-grid{
+  display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:clamp(1.2rem,4vw,2.6rem); align-items:center;
+}
+/* carimbo com o número da folha */
+.numeral{
+  font-family:var(--f-type); font-weight:700;
+  font-size:clamp(1.9rem,5vw,2.9rem); line-height:1; letter-spacing:.05em;
+  color:var(--rust); border:3px double var(--rust);
+  padding:.5rem .85rem .55rem; align-self:center; justify-self:start;
+  transform:rotate(-6deg); opacity:.9; white-space:nowrap; user-select:none;
+  -webkit-text-stroke:0; text-align:center;
+}
+.numeral::before{
+  content:"folha"; display:block; font-size:.3em; letter-spacing:.28em;
+  text-transform:uppercase; opacity:.75; margin-bottom:.2rem;
+}
+h1{
+  font-family:var(--f-hand); font-weight:700;
+  font-size:clamp(2.4rem,7vw,4.6rem); line-height:.95; letter-spacing:0;
+  text-transform:none; color:var(--blue); margin:0; text-wrap:balance;
+  display:table; max-width:100%;   /* encolhe até a largura do título */
+}
+h1::after{
+  content:""; display:block; height:9px; margin-top:.2rem;
+  background-image:var(--squiggle); background-repeat:repeat-x; background-size:120px 9px;
+}
+.lede{
+  font-size:1.02rem; line-height:1.68; color:var(--ink-2);
+  max-width:62ch; margin:1rem 0 0;
+}
+
+/* ---- ficha impressa, preenchida à mão ---- */
+.ficha{
+  display:flex; margin:clamp(1.5rem,3vw,2.2rem) 0 0;
+  border:1px solid var(--ink); background:var(--paper-2);
+  box-shadow:3px 3px 0 rgba(36,31,23,.10);
+  overflow-x:auto; scrollbar-width:none;
+}
+.ficha::-webkit-scrollbar{ display:none; }
+.ficha div{
+  flex:0 0 auto; padding:.55rem 1.05rem .6rem;
+  border-right:1px dashed var(--line);
+  white-space:nowrap;
+}
+.ficha div:last-child{ border-right:0; }
+.ficha dt{
+  display:block; margin:0; font-family:var(--f-type);
+  font-size:.56rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3);
+}
+.ficha dd{
+  display:block; margin:.1rem 0 0; font-family:var(--f-hand);
+  font-size:1.32rem; line-height:1.1; color:var(--blue-ink);
+}
+
+/* ─────────── ZONAS ─────────── */
+.zone{ border-top:1px dashed var(--line); padding:clamp(1.8rem,4vw,3rem) 0; }
+.zone:first-of-type{ border-top:0; }
+.zone-head{
+  display:grid; grid-template-columns:10rem minmax(0,1fr);
+  gap:clamp(1rem,3vw,2.4rem); align-items:start;
+}
+/* anotação na margem, à mão */
+.zone-tag{
+  font-family:var(--f-hand); font-size:1.28rem; line-height:1.2;
+  letter-spacing:0; text-transform:none; color:var(--rust-ink);
+  transform:rotate(-1.8deg); transform-origin:left top; padding-top:.2rem;
+  margin:0;
+}
+.zone-head > .zone-tag::before{
+  content:"↳"; font-family:var(--f-type); font-size:.62em;
+  opacity:.55; margin-right:.3rem; vertical-align:.12em;
+}
+/* título datilografado, sublinhado depois a caneta */
+h2{
+  font-family:var(--f-type); font-weight:700;
+  font-size:clamp(1.08rem,2.5vw,1.6rem); line-height:1.32; letter-spacing:.02em;
+  text-transform:uppercase; margin:0 0 1rem; padding:0 0 .4rem;
+  text-wrap:balance; position:relative; border-bottom:2px solid var(--ink);
+}
+h2::after{
+  content:""; position:absolute; left:0; bottom:-5px; width:min(100%,68%); height:2px;
+  background:var(--rust); opacity:.55;
+}
+h3{
+  font-family:var(--f-type); font-weight:700;
+  font-size:.92rem; letter-spacing:.06em; text-transform:uppercase;
+  margin:0 0 .45rem; color:var(--ink);
+}
+p{ margin:0 0 1rem; }
+p:last-child{ margin-bottom:0; }
+.body{ max-width:66ch; }
+strong{ font-weight:600; }
+/* marca-texto amarelo */
+em.hl{
+  font-style:normal; font-weight:600; color:var(--ink);
+  background-image:linear-gradient(transparent 14%, var(--marker) 14%, var(--marker) 88%, transparent 88%);
+  -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  padding:.02em .14em;
+}
+a{
+  color:var(--blue-ink); text-decoration-color:var(--marker);
+  text-decoration-thickness:.16em; text-underline-offset:.14em;
+}
+.chem{ font-family:var(--f-type); font-size:.9em; }
+
+.cols{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:0; }
+.cols > *{ border-left:1px dashed var(--line); padding:1.2rem 1.4rem; }
+.cols > *:first-child{ border-left:0; padding-left:0; }
+
+/* ─────────── FOLHA DE ABERTURA, COLADA COM FITA ─────────── */
+.hero{
+  position:relative; margin:2.6rem 0 .6rem;
+  padding:clamp(1.8rem,4vw,3rem) clamp(1.2rem,3vw,2.4rem);
+  color:var(--ink);
+  background-color:var(--hero);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:var(--q1) var(--q1);
+  border:1px solid var(--line);
+  box-shadow:var(--paper-lift);
+  transform:rotate(-.35deg);
+}
+.hero::before, .hero::after{
+  content:""; position:absolute; z-index:3;
+  width:130px; height:29px;
+  background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 2px, transparent 2px 6px);
+  border-left:1px solid var(--tape-edge); border-right:1px solid var(--tape-edge);
+  clip-path:polygon(0 8%, 5% 0, 96% 4%, 100% 96%, 4% 100%);
+}
+.hero::before{ top:-14px; left:5%;  transform:rotate(-3.4deg); }
+.hero::after{  top:-16px; right:6%; transform:rotate(2.4deg); }
+.hero-grid{
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  gap:clamp(1.6rem,4vw,3rem); align-items:center;
+}
+.hero h1{ font-size:clamp(2.7rem,8.4vw,5.4rem); }
+.hero .lede{ color:var(--ink-2); font-size:1.06rem; }
+.hero-meta{
+  margin-top:1.6rem; padding-top:.8rem; border-top:1px dashed var(--line);
+  font-family:var(--f-type); font-size:.63rem; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+/* visor do multímetro */
+.readout{
+  display:inline-flex; align-items:baseline; gap:.6rem; margin-top:1.5rem;
+  background:var(--lcd); color:var(--lcd-ink);
+  border:3px solid #37312A; border-radius:4px; padding:.45rem .85rem .5rem;
+  box-shadow:inset 0 3px 7px rgba(0,0,0,.28), 2px 3px 0 rgba(36,31,23,.22);
+  transform:rotate(.6deg);
+}
+.readout b{
+  font-family:var(--f-type); font-weight:700;
+  font-size:1.85rem; line-height:1; font-variant-numeric:tabular-nums;
+}
+.readout i{
+  font-style:normal; font-family:var(--f-type); font-size:.58rem;
+  letter-spacing:.13em; text-transform:uppercase; opacity:.75;
+}
+
+/* ─────────── DESENHO A CANETA ─────────── */
+.draw svg{ width:100%; height:auto; display:block; overflow:visible; }
+.d-line{ fill:none; stroke:var(--hero-ink); stroke-width:1.4; stroke-linecap:round; filter:url(#rabisco); }
+.d-thin{ fill:none; stroke:var(--hero-dim); stroke-width:.9; filter:url(#rabisco); }
+.d-fill{ fill:rgba(28,63,140,.07); filter:url(#rabisco); }
+.d-txt{ font-family:var(--f-type); font-size:8.5px; letter-spacing:.06em; fill:var(--hero-ink); }
+.d-num{ font-family:var(--f-type); font-weight:700; font-size:8px; fill:var(--hero); }
+.e-dot{ fill:var(--rust); }
+@keyframes run{ from{ transform:translateX(0);} to{ transform:translateX(150px);} }
+.e-run{ animation:run 2.8s linear infinite; }
+.e-run:nth-of-type(2){ animation-delay:-.7s; }
+.e-run:nth-of-type(3){ animation-delay:-1.4s; }
+.e-run:nth-of-type(4){ animation-delay:-2.1s; }
+.legend{
+  margin:1.1rem 0 0; padding:0; list-style:none;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:.15rem 1.2rem;
+  font-family:var(--f-hand); font-size:1.12rem; line-height:1.35; color:var(--ink-2);
+}
+
+/* ─────────── LINHAS PAUTADAS ─────────── */
+.rows{ border-top:2px solid var(--ink); }
+.row{
+  display:grid; grid-template-columns:3.2rem minmax(0,13rem) minmax(0,1fr) auto;
+  gap:1.2rem; padding:1rem 0 1.05rem; border-bottom:1px solid var(--grid-2);
+  align-items:start; transition:background .12s linear;
+}
+.row:hover{ background:var(--marker); }
+.row-n{ font-family:var(--f-type); font-size:.72rem; color:var(--rust-ink); padding-top:.45rem; }
+.row-name{
+  font-family:var(--f-hand); font-weight:700; font-size:1.5rem; line-height:1.15;
+  letter-spacing:0; text-transform:none; color:var(--blue-ink);
+}
+.row-cat{
+  font-family:var(--f-type); font-size:.55rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-3); margin-top:.2rem; display:block;
+}
+.row-def{ color:var(--ink-2); }
+.row-def p{ margin:0; }
+.ex{
+  font-family:var(--f-type); font-size:.76rem; line-height:1.6;
+  color:var(--ink-3); margin-top:.55rem;
+  border-left:2px solid var(--line-2); padding-left:.7rem;
+}
+.ex b{ color:var(--ink-2); font-weight:700; }
+.row.off{ display:none; }
+
+/* ---- etiqueta adesiva ---- */
+.lbl{
+  display:inline-block; font-family:var(--f-type); font-size:.58rem;
+  letter-spacing:.13em; text-transform:uppercase; padding:.24rem .5rem;
+  white-space:nowrap; border:1px solid var(--line); background:var(--paper-2);
+  color:var(--ink-2); transform:rotate(-1.6deg);
+  box-shadow:1px 1px 0 rgba(36,31,23,.13);
+}
+.lbl--ox{ border-color:var(--rust); color:var(--rust-ink); background:var(--rust-soft); }
+.lbl--red{ border-color:var(--blue); color:var(--blue-ink); background:var(--blue-soft); }
+.lbl--both{ border-color:var(--ink); color:var(--ink); }
+
+/* ─────────── FILTRO DO GLOSSÁRIO ─────────── */
+.filter{
+  display:flex; flex-wrap:wrap; align-items:stretch; gap:0;
+  border:1px solid var(--ink); background:var(--paper-2);
+  box-shadow:3px 3px 0 rgba(36,31,23,.10); margin-bottom:1.6rem;
+}
+.filter input{
+  flex:1 1 200px; min-width:0; border:0; border-right:1px dashed var(--line);
+  background:transparent; color:var(--blue-ink); padding:.7rem .85rem;
+  font-family:var(--f-hand); font-size:1.25rem;
+}
+.filter input::placeholder{ color:var(--ink-3); font-family:var(--f-type); font-size:.78rem; }
+.filter button{
+  border:0; border-right:1px dashed var(--line); background:transparent;
+  color:var(--ink-2); padding:.7rem .85rem; cursor:pointer;
+  font-family:var(--f-type); font-size:.63rem; letter-spacing:.11em; text-transform:uppercase;
+  transition:background .12s linear, color .12s linear;
+}
+.filter button:hover{ background:var(--paper-3); color:var(--ink); }
+.filter button[aria-pressed="true"]{
+  color:var(--ink); font-weight:700;
+  background-image:linear-gradient(transparent 14%, var(--marker) 14%, var(--marker) 86%, transparent 86%);
+}
+.filter .cnt{
+  padding:.7rem .85rem; margin-left:auto;
+  font-family:var(--f-type); font-size:.63rem; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+.empty{ font-family:var(--f-hand); font-size:1.3rem; color:var(--rust-ink); padding:1.6rem 0; display:none; }
+
+/* ─────────── TABELAS DE BANCADA ─────────── */
+.tbl-wrap{
+  overflow-x:auto; border:1px solid var(--ink);
+  background:var(--paper-2); box-shadow:3px 3px 0 rgba(36,31,23,.10);
+}
+table{ border-collapse:collapse; width:100%; font-family:var(--f-type); font-size:.78rem; }
+caption{
+  text-align:left; padding:.5rem .85rem .35rem; border-bottom:1px solid var(--ink);
+  font-family:var(--f-hand); font-size:1.3rem; letter-spacing:0;
+  text-transform:none; color:var(--rust-ink); background:var(--paper-3);
+}
+th,td{ padding:.5rem .85rem; border-bottom:1px solid var(--line-2); text-align:left; white-space:nowrap; }
+th{
+  font-size:.55rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:700; border-bottom:1px solid var(--line);
+}
+td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+tbody tr:nth-child(even){ background:rgba(58,96,140,.05); }
+tr:last-child td{ border-bottom:0; }
+tbody tr:hover{ background:var(--marker); }
+
+/* ─────────── POST-IT E NOTA NA MARGEM ─────────── */
+.slab{
+  position:relative; background:var(--postit); color:var(--postit-ink);
+  padding:1.5rem 1.6rem 1.7rem; border:0;
+  transform:rotate(-.9deg);
+  background-image:linear-gradient(180deg, rgba(255,255,255,.30), transparent 42%);
+  box-shadow:0 1px 1px rgba(36,31,23,.22), 0 14px 26px -18px rgba(36,31,23,.9);
+}
+.slab h3{ color:var(--postit-ink); }
+.slab .zone-tag{
+  color:var(--postit-dim); transform:rotate(-1deg); padding:0 0 .3rem; display:block;
+}
+.slab p{
+  color:var(--postit-ink); font-family:var(--f-hand);
+  font-size:1.5rem; line-height:1.42;
+}
+.slab p strong{
+  font-weight:700; text-decoration:underline;
+  text-decoration-color:rgba(165,54,29,.55); text-decoration-thickness:.09em;
+  text-underline-offset:.1em;
+}
+
+.note{ position:relative; border-left:0; padding:.35rem 0 .35rem 1.35rem; }
+.note::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:9px;
+  border:2.5px solid var(--rust); border-right:0; border-radius:4px 0 0 4px; opacity:.8;
+}
+.note .zone-tag{ color:var(--rust-ink); padding:0 0 .3rem; display:block; }
+
+/* numeração e travessão ficam soltos na margem, sem quebrar o texto em colunas */
+.steps{ counter-reset:s; list-style:none; margin:0; padding:0; }
+.steps li{
+  counter-increment:s; position:relative;
+  padding:.8rem 0 .85rem 3.4rem; border-bottom:1px solid var(--grid-2);
+}
+.steps li::before{
+  content:counter(s,decimal-leading-zero); position:absolute; left:0; top:.85rem;
+  font-family:var(--f-hand); font-size:1.5rem; line-height:1; color:var(--rust);
+}
+ul.dash{ list-style:none; margin:0; padding:0; }
+ul.dash li{ position:relative; padding:.42rem 0 .42rem 1.7rem; }
+ul.dash li::before{
+  content:"—"; position:absolute; left:0; top:.3rem;
+  color:var(--rust); font-family:var(--f-hand); font-size:1.3rem; line-height:1.3;
+}
+
+/* ─────────── PAINEL DE CÁLCULO ─────────── */
+.panel{
+  border:1px solid var(--ink); background:var(--paper-2);
+  box-shadow:4px 4px 0 rgba(36,31,23,.12);
+}
+.panel-row{ display:grid; grid-template-columns:1fr 1fr; }
+.panel-cell{ padding:1rem 1.15rem; border-right:1px dashed var(--line); }
+.panel-cell:last-child{ border-right:0; }
+.panel-cell label{
+  display:block; font-family:var(--f-type); font-size:.57rem; letter-spacing:.17em;
+  text-transform:uppercase; color:var(--ink-3); margin-bottom:.45rem;
+}
+select{
+  width:100%; font-family:var(--f-type); font-size:.8rem; color:var(--ink);
+  background:var(--paper); border:1px solid var(--line); border-bottom-width:2px;
+  padding:.5rem .55rem;
+}
+/* o resultado sai escrito à mão, como quem anota a leitura */
+.panel-out{ border-top:1px solid var(--ink); display:grid; grid-template-columns:auto 1fr; }
+.panel-out .big{
+  padding:.85rem 1.35rem 1rem; border-right:1px dashed var(--line);
+  font-family:var(--f-hand); font-weight:700;
+  font-size:3.1rem; line-height:1; color:var(--blue);
+  white-space:nowrap; transform:rotate(-1.2deg);
+}
+.panel-out p{ padding:1.1rem 1.2rem; margin:0; font-size:.95rem; color:var(--ink-2); }
+
+/* ─────────── GRÁFICO NO PAPEL MILIMETRADO ─────────── */
+.chart svg{ width:100%; height:auto; display:block; overflow:visible; }
+.g-grid{ stroke:var(--grid-2); stroke-width:1; }
+.g-axis{ stroke:var(--ink); stroke-width:1.5; filter:url(#rabisco); }
+.chart rect{ filter:url(#rabisco); }
+.g-txt{ font-family:var(--f-type); font-size:8px; fill:var(--ink-3); letter-spacing:.06em; }
+.g-val{ font-family:var(--f-hand); font-size:14px; fill:var(--rust-ink); font-weight:700; }
+
+/* ─────────── PROVA CORRIGIDA A CANETA ─────────── */
+.q{
+  border:1px solid var(--ink); background:var(--paper-2);
+  box-shadow:3px 3px 0 rgba(36,31,23,.10); margin-bottom:1.6rem;
+}
+.q-head{
+  display:flex; justify-content:space-between; gap:1rem; align-items:baseline;
+  padding:.5rem .95rem; border-bottom:1px dashed var(--line); background:var(--paper-3);
+  font-family:var(--f-type); font-size:.6rem; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--ink-2);
+}
+.q-stem{ padding:1.1rem 1.1rem .9rem; margin:0; }
+.alt{
+  display:grid; grid-template-columns:2.7rem 1fr; align-items:center;
+  width:100%; text-align:left; background:transparent; cursor:pointer;
+  border:0; border-top:1px solid var(--line-2);
+  font-family:var(--f-body); font-size:.97rem; line-height:1.55; color:var(--ink-2);
+  padding:0; transition:background .12s linear, color .12s linear;
+}
+.alt > b{
+  align-self:stretch; display:flex; align-items:center; justify-content:center;
+  border-right:1px dashed var(--line-2);
+  font-family:var(--f-type); font-size:.82rem; color:var(--ink-3); font-weight:700;
+}
+.alt > span{ padding:.78rem .9rem; }
+.alt:hover:not(:disabled){ background:var(--paper-3); color:var(--ink); }
+.alt.right{ background:var(--blue-soft); color:var(--ink); box-shadow:inset 4px 0 0 var(--blue); }
+.alt.right > b{ color:var(--blue-ink); background:transparent; }
+.alt.right > span::after{
+  content:" ✓"; font-family:var(--f-hand); font-size:1.6em; font-weight:700;
+  color:var(--blue); margin-left:.25rem; vertical-align:-.08em;
+}
+.alt.wrong{ background:var(--rust-soft); color:var(--ink); box-shadow:inset 4px 0 0 var(--rust); }
+.alt.wrong > b{ color:var(--rust-ink); background:transparent; }
+.alt.wrong > span::after{
+  content:" ✗"; font-family:var(--f-hand); font-size:1.6em; font-weight:700;
+  color:var(--rust); margin-left:.25rem; vertical-align:-.08em;
+}
+.alt:disabled{ cursor:default; }
+.fb{
+  display:none; border-top:1px solid var(--ink); padding:.95rem 1.1rem;
+  font-size:.95rem; background:var(--paper-3);
+}
+.fb.on{ display:block; }
+/* carimbo de acertos */
+.score{
+  display:inline-block; border:2.5px solid var(--rust); color:var(--rust);
+  padding:.4rem .85rem; font-family:var(--f-type); font-weight:700;
+  font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+  transform:rotate(-3.5deg); margin-bottom:1.6rem; opacity:.9;
+}
+
+/* ─────────── ESPAÇO PARA COLAR FOTO ─────────── */
+.slot{
+  position:relative; border:1px dashed var(--line); background:var(--paper-2);
+  padding:2rem 1.2rem 2.1rem; text-align:center;
+  font-family:var(--f-type); font-size:.68rem; line-height:1.7;
+  letter-spacing:.03em; color:var(--ink-3);
+  transform:rotate(-.5deg); box-shadow:var(--paper-lift);
+}
+.slot::before, .slot::after{
+  content:""; position:absolute; z-index:3; width:92px; height:24px;
+  background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 2px, transparent 2px 6px);
+  border-left:1px solid var(--tape-edge); border-right:1px solid var(--tape-edge);
+  clip-path:polygon(0 8%, 5% 0, 96% 4%, 100% 96%, 4% 100%);
+}
+.slot::before{ top:-11px; left:-16px;  transform:rotate(-28deg); }
+.slot::after{  top:-11px; right:-16px; transform:rotate(28deg); }
+.slot b{
+  display:block; font-family:var(--f-hand); font-size:1.35rem;
+  color:var(--rust-ink); text-transform:none; letter-spacing:0;
+  font-weight:700; margin-bottom:.4rem; transform:rotate(-1deg);
+}
+
+/* ─────────── CARIMBO CLICÁVEL ─────────── */
+.btn{
+  display:inline-block; background:transparent; color:var(--rust);
+  border:2.5px solid var(--rust); padding:.62rem 1.15rem;
+  text-decoration:none; cursor:pointer; transform:rotate(-1.6deg);
+  font-family:var(--f-type); font-weight:700; font-size:.68rem;
+  letter-spacing:.17em; text-transform:uppercase; opacity:.92;
+  transition:background .12s linear, color .12s linear, opacity .12s linear;
+}
+.btn:hover{ background:var(--rust); color:var(--paper-2); opacity:1; }
+
+.foot{
+  border-top:1px dashed var(--line); margin-top:.5rem; padding:1.4rem 0 3.2rem;
+  display:flex; flex-wrap:wrap; gap:.6rem 1.6rem; justify-content:space-between;
+  font-family:var(--f-type); font-size:.62rem; letter-spacing:.11em;
+  text-transform:uppercase; color:var(--ink-3);
+}
+
+:focus-visible{ outline:2.5px solid var(--rust); outline-offset:2px; }
+
+/* ─────────── RESPONSIVO ─────────── */
+@media (max-width: 1180px){
+  .trace{ display:none; }
+}
+@media (max-width: 900px){
+  .hero-grid, .cover-grid{ grid-template-columns:1fr; align-items:start; }
+  .hero{ transform:none; }
+  .zone-head{ grid-template-columns:1fr; gap:.5rem; }
+  .zone-tag{ padding-top:0; }
+  .row{ grid-template-columns:2.6rem 1fr; gap:.2rem .9rem; }
+  .row-def{ grid-column:2; }
+  .row > .lbl{ grid-column:2; justify-self:start; margin-top:.6rem; }
+  .cols > *{ border-left:0; border-top:1px dashed var(--line); padding:1.1rem 0; }
+  .cols > *:first-child{ border-top:0; padding-top:0; }
+  .panel-row{ grid-template-columns:1fr; }
+  .panel-cell{ border-right:0; border-bottom:1px dashed var(--line); }
+  .panel-out{ grid-template-columns:1fr; }
+  .panel-out .big{ border-right:0; border-bottom:1px dashed var(--line); }
+  .keys{ display:none; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+
+@media print{
+  .bar,.trace{ display:none; }
+  .ch{ display:block !important; page-break-after:always; }
+  .hero,.slot,.slab,.numeral,.btn,.score,.lbl,.readout,.panel-out .big{ transform:none; }
+  .hero::before,.hero::after,.slot::before,.slot::after{ display:none; }
+  body{ background-image:none; }
+}
+</style>
+
+<!-- filtro que dá tremida de mão livre aos traços do desenho e do gráfico -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <!-- região em espaço de usuário: linhas retas têm bbox de altura zero e sumiriam com região em % -->
+  <filter id="rabisco" filterUnits="userSpaceOnUse" x="-60" y="-60" width="900" height="700">
+    <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="9" result="ruido"/>
+    <feDisplacementMap in="SourceGraphic" in2="ruido" scale="1.9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<!-- ══════════════ BARRA DE CANAIS ══════════════ -->
+<nav class="bar" aria-label="Seções">
+  <div class="bar-id">
+    <svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true">
+      <path d="M7.6 0 L0 9 h4.4 L3.6 15 L13 6 H8.2 z" fill="var(--blue)"/>
+    </svg>
+    Prancha&nbsp;·&nbsp;Eletroquímica
+  </div>
+  <div class="ch-list">
+    <a class="ch-link" href="#/inicio"><i>00</i>Início</a>
+    <a class="ch-link" href="#/glossario"><i>01</i>Glossário</a>
+    <a class="ch-link" href="#/aplicacoes"><i>02</i>Aplicações</a>
+    <a class="ch-link" href="#/enem"><i>03</i>ENEM</a>
+    <a class="ch-link" href="#/preparacao"><i>04</i>Preparação</a>
+    <a class="ch-link" href="#/pratica"><i>05</i>Prática</a>
+    <a class="ch-link" href="#/desafio"><i>06</i>Desafio</a>
+  </div>
+  <div class="keys"><kbd>←</kbd><kbd>→</kbd>&nbsp;trocar</div>
+</nav>
+
+<div class="trace" aria-hidden="true">
+  <span class="trace-dot" id="dot" style="top:0"></span>
+  <span class="trace-pct" id="pct" style="top:0">0%</span>
+</div>
+
+<main>
+
+<!-- ══════════════ 00 · INÍCIO ══════════════ -->
+<article class="ch" id="inicio">
+  <div class="sheet">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <h1>A química que empurra elétrons</h1>
+          <p class="lede">Um celular ligando, um portão enferrujando, um carro elétrico acelerando: nos três casos existe uma reação transferindo elétrons. Esta prancha reúne o conteúdo — da definição ao limão que virou pilha na nossa bancada.</p>
+          <div class="readout"><b id="volt">0,00</b><i>volts · pilha de limão</i></div>
+          <p class="hero-meta">Cleyton · Gustavo Ramos · Davi Freitas · Guilherme Bruno<br>Ciências da Natureza · Química</p>
+        </div>
+
+        <figure class="draw" style="margin:0">
+          <svg viewBox="0 0 320 250" role="img" aria-label="Desenho técnico da pilha de limão: eletrodo de zinco, eletrodo de cobre, fio externo com multímetro e o suco como eletrólito.">
+            <!-- cotas -->
+            <path class="d-thin" d="M96 232 h128 M96 228 v8 M224 228 v8"/>
+            <text class="d-txt" x="160" y="246" text-anchor="middle" style="fill:var(--hero-dim)">± 20 mm</text>
+
+            <!-- fruta -->
+            <ellipse class="d-fill" cx="160" cy="168" rx="104" ry="52"/>
+            <ellipse class="d-line" cx="160" cy="168" rx="104" ry="52"/>
+            <path class="d-thin" d="M56 168 h208"/>
+
+            <!-- eletrodos -->
+            <rect class="d-line" x="90" y="112" width="12" height="82"/>
+            <rect class="d-line" x="218" y="112" width="12" height="82"/>
+            <path class="d-thin" d="M92 118 h8 M92 126 h8 M92 134 h8"/>
+            <path class="d-thin" d="M220 118 h8 M220 126 h8 M220 134 h8"/>
+
+            <!-- fio + multímetro -->
+            <path class="d-line" d="M96 112 V64 H138 M182 64 h42 V112"/>
+            <rect class="d-line" x="138" y="46" width="44" height="36"/>
+            <path class="d-thin" d="M138 58 h44"/>
+            <text class="d-txt" x="160" y="55" text-anchor="middle" style="font-size:6.5px;fill:var(--hero-dim)">DC V</text>
+            <text class="d-txt" x="160" y="76" text-anchor="middle" style="font-size:13px">0,94</text>
+
+            <!-- elétrons -->
+            <circle class="e-dot e-run" cx="102" cy="64" r="2.9"/>
+            <circle class="e-dot e-run" cx="102" cy="64" r="2.9"/>
+            <circle class="e-dot e-run" cx="102" cy="64" r="2.9"/>
+            <circle class="e-dot e-run" cx="102" cy="64" r="2.9"/>
+
+            <!-- chamadas -->
+            <g>
+              <circle cx="70" cy="100" r="8.5" fill="var(--hero-ink)"/>
+              <text class="d-num" x="70" y="103" text-anchor="middle">1</text>
+              <path class="d-thin" d="M78 103 L90 112"/>
+            </g>
+            <g>
+              <circle cx="250" cy="100" r="8.5" fill="var(--hero-ink)"/>
+              <text class="d-num" x="250" y="103" text-anchor="middle">2</text>
+              <path class="d-thin" d="M242 103 L230 112"/>
+            </g>
+            <g>
+              <circle cx="160" cy="204" r="8.5" fill="var(--hero-ink)"/>
+              <text class="d-num" x="160" y="207" text-anchor="middle">3</text>
+            </g>
+            <g>
+              <circle cx="284" cy="46" r="8.5" fill="var(--hero-ink)"/>
+              <text class="d-num" x="284" y="49" text-anchor="middle">4</text>
+              <path class="d-thin" d="M276 49 L230 62"/>
+            </g>
+
+            <text class="d-txt" x="96" y="104" text-anchor="middle" style="font-size:11px">Zn</text>
+            <text class="d-txt" x="224" y="104" text-anchor="middle" style="font-size:11px">Cu</text>
+            <text class="d-txt" x="160" y="30" text-anchor="middle" style="fill:var(--rust)">e⁻ &nbsp;⟶</text>
+          </svg>
+          <ul class="legend">
+            <li>1 · Ânodo Zn — oxida, polo −</li>
+            <li>2 · Cátodo Cu — reduz, polo +</li>
+            <li>3 · Ácido cítrico — eletrólito</li>
+            <li>4 · Fio externo — só elétrons</li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Definição</p>
+        <div class="body">
+          <h2>O que é a eletroquímica</h2>
+          <p>É a área da Química que estuda a relação de mão dupla entre <strong>reações químicas</strong> e <strong>energia elétrica</strong>. Ela trata das reações em que há transferência de elétrons — as reações de oxirredução — e de como esse trânsito pode ser aproveitado por um circuito, ou provocado por ele.</p>
+          <p>Essa mão dupla é o que separa os dois fenômenos centrais do conteúdo:</p>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:1.6rem;border-top:1px solid var(--ink);padding-top:0">
+        <div>
+          <span class="lbl lbl--ox">Espontânea</span>
+          <h3 style="margin-top:.8rem">Pilha · célula galvânica</h3>
+          <p style="color:var(--ink-2)">A reação acontece sozinha e <strong>gera</strong> corrente. É a pilha do controle remoto e a nossa pilha de limão.</p>
+          <p class="ex" style="margin-top:.8rem"><b>energia química</b> ⟶ energia elétrica</p>
+        </div>
+        <div>
+          <span class="lbl lbl--red">Forçada</span>
+          <h3 style="margin-top:.8rem">Eletrólise</h3>
+          <p style="color:var(--ink-2)">A reação não aconteceria sozinha: uma fonte externa <strong>obriga</strong> ela a acontecer. É a cromagem e a produção de alumínio.</p>
+          <p class="ex" style="margin-top:.8rem"><b>energia elétrica</b> ⟶ energia química</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Importância</p>
+        <div class="body">
+          <h2>Por que ela importa</h2>
+          <p>A eletroquímica é a base de toda tecnologia de <strong>armazenamento de energia</strong>. Sem ela não existiriam pilhas, baterias de celular, marca-passos nem carros elétricos — ou seja, nenhuma eletricidade portátil.</p>
+          <p>Na indústria, ela sustenta a <strong>metalurgia</strong>: alumínio, sódio e magnésio só são obtidos por eletrólise, porque são reativos demais para serem separados por métodos químicos comuns. E, do outro lado da moeda, entender a corrosão é o que permite <strong>proteger</strong> pontes, navios, tubulações e carros — um prejuízo bilionário que a ciência dos elétrons consegue frear.</p>
+          <p>Há ainda o lado ambiental: a transição energética depende de baterias melhores, e o descarte correto de pilhas evita que chumbo, cádmio e mercúrio contaminem solo e água.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Cotidiano</p>
+        <div class="body">
+          <h2>Onde ela está no seu dia</h2>
+          <ul class="dash">
+            <li>Na <strong>pilha</strong> do controle remoto e na <strong>bateria</strong> do celular na sua mão.</li>
+            <li>Na <strong>ferrugem</strong> do portão, da bicicleta e da lata esquecida no quintal.</li>
+            <li>Nas peças <strong>cromadas</strong> da moto e nas joias <strong>banhadas a ouro</strong>.</li>
+            <li>Na <strong>latinha de alumínio</strong>, que nasceu dentro de uma cuba eletrolítica.</li>
+            <li>No <strong>carro elétrico</strong> da tomada e no ônibus que ainda depende de bateria de chumbo para dar a partida.</li>
+            <li>No <strong>prego galvanizado</strong>, cujo zinco se sacrifica para o ferro não enferrujar.</li>
+          </ul>
+          <p style="margin-top:1.6rem"><a class="btn" href="#/glossario">Ir para o glossário →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span>Prancha da Eletroquímica · 2025</span>
+      <span>07 canais · atualizada após a aula prática</span>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════ 01 · GLOSSÁRIO ══════════════ -->
+<article class="ch" id="glossario">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">01</div>
+        <div>
+          <h1>Glossário</h1>
+          <p class="lede">Dezessete palavras escritas com as nossas palavras, cada uma com um exemplo curto. Use a busca durante a revisão.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Termos</dt><dd>17</dd></div>
+        <div><dt>Categorias</dt><dd>4</dd></div>
+        <div><dt>Formato</dt><dd>definição + exemplo</dd></div>
+        <div><dt>Uso</dt><dd>revisão para a prova</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="filter">
+        <input id="busca" type="search" placeholder="buscar termo…" aria-label="Buscar termo">
+        <button data-cat="todos" aria-pressed="true">Todos</button>
+        <button data-cat="fundamento" aria-pressed="false">Fundamentos</button>
+        <button data-cat="componente" aria-pressed="false">Componentes</button>
+        <button data-cat="agente" aria-pressed="false">Agentes</button>
+        <button data-cat="grandeza" aria-pressed="false">Grandezas</button>
+        <span class="cnt" id="cnt"></span>
+      </div>
+
+      <div class="rows" id="rows">
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">01</div>
+          <div><div class="row-name">Eletroquímica</div><span class="row-cat">Fundamento</span></div>
+          <div class="row-def">
+            <p>Área da Química que estuda a conversão entre energia química e energia elétrica por meio de reações de oxirredução — nos dois sentidos.</p>
+            <p class="ex"><b>ex.</b> a pilha transforma reação em eletricidade; a cromagem faz o inverso</p>
+          </div>
+          <span class="lbl">Campo</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">02</div>
+          <div><div class="row-name">Reação de oxirredução</div><span class="row-cat">Fundamento · redox</span></div>
+          <div class="row-def">
+            <p>Reação com transferência de elétrons: uma espécie perde enquanto outra ganha, sempre ao mesmo tempo e na mesma quantidade. Não existe oxidação sem redução.</p>
+            <p class="ex"><b>ex.</b> Zn + Cu²⁺ → Zn²⁺ + Cu</p>
+          </div>
+          <span class="lbl">Processo</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">03</div>
+          <div><div class="row-name">Oxidação</div><span class="row-cat">Fundamento</span></div>
+          <div class="row-def">
+            <p>Perda de elétrons por um átomo, íon ou molécula. Como o elétron é negativo, quem perde fica mais positivo: o NOX <strong>aumenta</strong>.</p>
+            <p class="ex"><b>ex.</b> Zn⁰ → Zn²⁺ + 2e⁻ &nbsp;(NOX de 0 para +2)</p>
+          </div>
+          <span class="lbl lbl--ox">Perde e⁻</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">04</div>
+          <div><div class="row-name">Redução</div><span class="row-cat">Fundamento</span></div>
+          <div class="row-def">
+            <p>Ganho de elétrons por um átomo, íon ou molécula. Quem recebe carga negativa fica menos positivo: o NOX <strong>diminui</strong>.</p>
+            <p class="ex"><b>ex.</b> Cu²⁺ + 2e⁻ → Cu⁰ &nbsp;(NOX de +2 para 0)</p>
+          </div>
+          <span class="lbl lbl--red">Ganha e⁻</span>
+        </div>
+
+        <div class="row" data-cat="grandeza">
+          <div class="row-n">05</div>
+          <div><div class="row-name">Número de oxidação</div><span class="row-cat">Grandeza · NOX</span></div>
+          <div class="row-def">
+            <p>Número que indica a carga que um átomo teria se todas as ligações fossem iônicas. Funciona como placar: comparando o NOX antes e depois, descobrimos quem oxidou e quem reduziu.</p>
+            <p class="ex"><b>ex.</b> Zn⁰ = 0 · Zn²⁺ = +2 · H no HCl = +1 · O na água = −2</p>
+          </div>
+          <span class="lbl">Adimensional</span>
+        </div>
+
+        <div class="row" data-cat="agente">
+          <div class="row-n">06</div>
+          <div><div class="row-name">Agente oxidante</div><span class="row-cat">Agente</span></div>
+          <div class="row-def">
+            <p><strong>Retira</strong> elétrons de outra substância, provocando a oxidação dela. Ao receber os elétrons, ele próprio sofre redução.</p>
+            <p class="ex"><b>ex.</b> o Cu²⁺ na pilha de Daniell; o O₂ do ar na ferrugem</p>
+          </div>
+          <span class="lbl lbl--red">Ele reduz</span>
+        </div>
+
+        <div class="row" data-cat="agente">
+          <div class="row-n">07</div>
+          <div><div class="row-name">Agente redutor</div><span class="row-cat">Agente</span></div>
+          <div class="row-def">
+            <p><strong>Cede</strong> elétrons para outra substância, provocando a redução dela. Ao doar, ele próprio sofre oxidação.</p>
+            <p class="ex"><b>ex.</b> o Zn metálico na pilha de Daniell; o ferro que enferruja</p>
+          </div>
+          <span class="lbl lbl--ox">Ele oxida</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">08</div>
+          <div><div class="row-name">Elétron</div><span class="row-cat">Fundamento · partícula</span></div>
+          <div class="row-def">
+            <p>Partícula de carga negativa que orbita o núcleo. A movimentação dele é a moeda de troca de toda a eletroquímica: quem perde, oxida; quem ganha, reduz.</p>
+            <p class="ex"><b>ex.</b> na pilha, sai do zinco e passa pelo fio externo até o cobre</p>
+          </div>
+          <span class="lbl">Carga −</span>
+        </div>
+
+        <div class="row" data-cat="componente">
+          <div class="row-n">09</div>
+          <div><div class="row-name">Ânodo</div><span class="row-cat">Componente · eletrodo</span></div>
+          <div class="row-def">
+            <p>Eletrodo onde ocorre a <strong>oxidação</strong>. Na pilha é o polo <strong>negativo</strong>, fonte dos elétrons, e vai perdendo massa; na eletrólise, é o polo positivo.</p>
+            <p class="ex"><b>ex.</b> o eletrodo de zinco da pilha de Daniell — some com o tempo</p>
+          </div>
+          <span class="lbl lbl--ox">Oxidação</span>
+        </div>
+
+        <div class="row" data-cat="componente">
+          <div class="row-n">10</div>
+          <div><div class="row-name">Cátodo</div><span class="row-cat">Componente · eletrodo</span></div>
+          <div class="row-def">
+            <p>Eletrodo onde ocorre a <strong>redução</strong>. Na pilha é o polo <strong>positivo</strong> e costuma ganhar massa; na eletrólise, é o polo negativo.</p>
+            <p class="ex"><b>ex.</b> o eletrodo de cobre da pilha de Daniell — recebe depósito de Cu⁰</p>
+          </div>
+          <span class="lbl lbl--red">Redução</span>
+        </div>
+
+        <div class="row" data-cat="componente">
+          <div class="row-n">11</div>
+          <div><div class="row-name">Eletrólito</div><span class="row-cat">Componente</span></div>
+          <div class="row-def">
+            <p>Substância que, dissolvida ou fundida, libera íons e por isso <strong>conduz corrente</strong>. É ele que fecha o circuito por dentro da pilha, já que o fio só transporta elétrons por fora.</p>
+            <p class="ex"><b>ex.</b> o ácido cítrico do suco do limão</p>
+          </div>
+          <span class="lbl">Conduz íons</span>
+        </div>
+
+        <div class="row" data-cat="componente">
+          <div class="row-n">12</div>
+          <div><div class="row-name">Ponte salina</div><span class="row-cat">Componente</span></div>
+          <div class="row-def">
+            <p>Tubo ou papel com solução salina ligando as duas semicelas. Deixa os íons migrarem e <strong>equilibra as cargas</strong>: sem ela, o acúmulo de carga faria a pilha parar em segundos.</p>
+            <p class="ex"><b>ex.</b> tubo em U com KCl entre os dois béqueres</p>
+          </div>
+          <span class="lbl">Fecha o circuito</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">13</div>
+          <div><div class="row-name">Pilha</div><span class="row-cat">Fundamento · célula galvânica</span></div>
+          <div class="row-def">
+            <p>Dispositivo que converte energia química em elétrica a partir de uma reação de oxirredução <strong>espontânea</strong>. Bateria é o nome da associação de pilhas — e, no uso comum, das recarregáveis.</p>
+            <p class="ex"><b>ex.</b> a pilha AA do controle; a pilha de Daniell (Zn/Cu)</p>
+          </div>
+          <span class="lbl lbl--ox">Espontânea</span>
+        </div>
+
+        <div class="row" data-cat="fundamento">
+          <div class="row-n">14</div>
+          <div><div class="row-name">Eletrólise</div><span class="row-cat">Fundamento</span></div>
+          <div class="row-def">
+            <p>Processo em que uma fonte externa de energia elétrica <strong>força</strong> uma reação que não aconteceria sozinha. É a pilha ao contrário.</p>
+            <p class="ex"><b>ex.</b> cromagem de um para-choque; produção de alumínio</p>
+          </div>
+          <span class="lbl lbl--red">Forçada</span>
+        </div>
+
+        <div class="row" data-cat="grandeza">
+          <div class="row-n">15</div>
+          <div><div class="row-name">Diferença de potencial</div><span class="row-cat">Grandeza · ddp</span></div>
+          <div class="row-def">
+            <p>Diferença de energia elétrica entre dois pontos do circuito. É o "empurrão" que coloca os elétrons em movimento — quanto maior, mais forte a pilha.</p>
+            <p class="ex"><b>ex.</b> pilha AA = 1,5 V · pilha de Daniell = 1,10 V</p>
+          </div>
+          <span class="lbl">Volt (V)</span>
+        </div>
+
+        <div class="row" data-cat="grandeza">
+          <div class="row-n">16</div>
+          <div><div class="row-name">Corrente elétrica</div><span class="row-cat">Grandeza</span></div>
+          <div class="row-def">
+            <p>Fluxo ordenado de cargas: elétrons no fio metálico, íons dentro da solução. Ela diz <em>quanta</em> carga passa por segundo, enquanto a ddp diz com que força.</p>
+            <p class="ex"><b>ex.</b> a corrente de um limão é de microampères — daí o LED não acender sozinho</p>
+          </div>
+          <span class="lbl">Ampère (A)</span>
+        </div>
+
+        <div class="row" data-cat="grandeza">
+          <div class="row-n">17</div>
+          <div><div class="row-name">Potencial de redução</div><span class="row-cat">Grandeza · E°</span></div>
+          <div class="row-def">
+            <p>Medida tabelada da tendência de uma espécie de <strong>ganhar</strong> elétrons. Quanto maior o E°, maior a vontade de reduzir. Entre dois metais, o de maior E° é o cátodo; o de menor, o ânodo.</p>
+            <p class="ex"><b>ex.</b> E°(Cu²⁺/Cu) = +0,34 V &gt; E°(Zn²⁺/Zn) = −0,76 V</p>
+          </div>
+          <span class="lbl">Volt (V)</span>
+        </div>
+
+      </div>
+      <p class="empty" id="empty">Nenhum termo com esse filtro.</p>
+    </section>
+
+    <section class="zone">
+      <div class="slab">
+        <p class="zone-tag">Macete para não errar</p>
+        <p style="margin:0"><strong>PE-OX-A</strong> — Perde Elétron, OXida, no Ânodo. &nbsp;&nbsp;/&nbsp;&nbsp; <strong>GE-RED-C</strong> — Ganha Elétron, REDuz, no Cátodo.</p>
+      </div>
+    </section>
+
+    <div class="foot"><span>01 · Glossário</span><span>Próximo canal → 02 Aplicações</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 02 · APLICAÇÕES ══════════════ -->
+<article class="ch" id="aplicacoes">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">02</div>
+        <div>
+          <h1>Aplicações</h1>
+          <p class="lede">Oito lugares onde a eletroquímica já está. Cada linha traz o sentido da energia: reações <strong>espontâneas</strong> geram eletricidade, reações <strong>forçadas</strong> consomem eletricidade para acontecer.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Aplicações</dt><dd>8</dd></div>
+        <div><dt>Espontâneas</dt><dd>3</dd></div>
+        <div><dt>Forçadas</dt><dd>3</dd></div>
+        <div><dt>Reversíveis</dt><dd>2</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="rows">
+
+        <div class="row">
+          <div class="row-n">01</div>
+          <div><div class="row-name">Pilhas comuns</div><span class="row-cat">Controle · lanterna · relógio</span></div>
+          <div class="row-def">
+            <p>Convertem energia química direto em elétrica: dois materiais de potenciais diferentes separados por um eletrólito em pasta. Na alcalina, o zinco oxida e o dióxido de manganês reduz. Quando o zinco acaba, a pilha morre — e não volta.</p>
+          </div>
+          <span class="lbl lbl--ox">Espontânea</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">02</div>
+          <div><div class="row-name">Baterias recarregáveis</div><span class="row-cat">Notebook · furadeira · power bank</span></div>
+          <div class="row-def">
+            <p>Mesma lógica da pilha, com uma diferença decisiva: a reação é reversível. Ao usar, funciona como pilha; ao carregar, a energia da tomada força a reação de volta ao ponto de partida — uma eletrólise controlada.</p>
+          </div>
+          <span class="lbl lbl--both">Reversível</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">03</div>
+          <div><div class="row-name">Celulares · íon-lítio</div><span class="row-cat">Celular · fone · drone</span></div>
+          <div class="row-def">
+            <p>Íons de lítio migram entre o eletrodo de grafite e o de óxido metálico, enquanto os elétrons fazem o caminho externo alimentando o aparelho. O lítio é escolhido por ser leve e ter potencial de redução muito negativo: cede elétrons com facilidade e entrega muita energia por grama.</p>
+          </div>
+          <span class="lbl lbl--both">Reversível</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">04</div>
+          <div><div class="row-name">Corrosão e ferrugem</div><span class="row-cat">Portão · carroceria · navio</span></div>
+          <div class="row-def">
+            <p>Uma pilha que ninguém pediu. O ferro oxida (Fe → Fe²⁺ + 2e⁻) enquanto o oxigênio do ar, com umidade, reduz. O produto é óxido de ferro hidratado — a ferrugem, que se solta e expõe mais metal, repetindo o ciclo.</p>
+          </div>
+          <span class="lbl lbl--ox">Espontânea</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">05</div>
+          <div><div class="row-name">Galvanização e cromagem</div><span class="row-cat">Prego · para-choque · joia</span></div>
+          <div class="row-def">
+            <p>Eletrólise que deposita uma camada fina de metal sobre a peça, ligada ao polo negativo. O zinco da galvanização protege de um jeito mais esperto: mesmo arranhado, ele oxida <em class="hl">no lugar</em> do ferro — é o metal de sacrifício.</p>
+          </div>
+          <span class="lbl lbl--red">Forçada</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">06</div>
+          <div><div class="row-name">Produção de alumínio</div><span class="row-cat">Latinha · esquadria · papel-alumínio</span></div>
+          <div class="row-def">
+            <p>O alumínio é reativo demais para métodos comuns. A indústria dissolve a alumina (Al₂O₃) e passa uma corrente altíssima: no cátodo, Al³⁺ + 3e⁻ → Al. É tão faminto por energia que reciclar a latinha custa cerca de 5% da energia de produzir uma nova.</p>
+          </div>
+          <span class="lbl lbl--red">Forçada</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">07</div>
+          <div><div class="row-name">Eletrólise industrial</div><span class="row-cat">Água sanitária · soda · hidrogênio</span></div>
+          <div class="row-def">
+            <p>Além dos metais, a eletrólise fabrica insumos básicos. A eletrólise da salmoura (NaCl em água) produz de uma vez cloro, hidrogênio e soda cáustica — matéria-prima de desinfetante, sabão e papel.</p>
+          </div>
+          <span class="lbl lbl--red">Forçada</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">08</div>
+          <div><div class="row-name">Carros elétricos</div><span class="row-cat">Carro · ônibus · bicicleta</span></div>
+          <div class="row-def">
+            <p>Centenas de células de íon-lítio associadas: em série somam a ddp até centenas de volts, em paralelo somam a corrente. Na frenagem regenerativa o motor vira gerador e recarrega a bateria — a reação química andando de ré.</p>
+          </div>
+          <span class="lbl lbl--ox">Espontânea</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Fecho</p>
+        <div class="body">
+          <div class="note">
+            <span class="zone-tag">A mesma reação, dois destinos</span>
+            <p><strong>Corrosão</strong> e <strong>pilha</strong> são o mesmo fenômeno com sinais trocados: nos dois casos um metal oxida espontaneamente. A diferença é que na pilha nós escolhemos por onde os elétrons passam e aproveitamos a energia; na ferrugem eles vazam direto para o oxigênio e a energia se perde. Por isso o mesmo conteúdo explica a bateria do celular e o portão enferrujado.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot"><span>02 · Aplicações</span><span>Próximo canal → 03 ENEM</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 03 · ENEM ══════════════ -->
+<article class="ch" id="enem">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">03</div>
+        <div>
+          <h1>Eletroquímica no ENEM</h1>
+          <p class="lede">A prova quase nunca pede a fórmula solta. Ela dá uma situação real — uma lata, um navio, uma bateria — e pergunta o que está acontecendo com os elétrons.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Formato</dt><dd>texto contextualizado</dd></div>
+        <div><dt>Recorrências</dt><dd>6 temas</dd></div>
+        <div><dt>Questão resolvida</dt><dd>folha de flandres</dd></div>
+        <div><dt>Gabarito</dt><dd>alternativa B</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="zone-head">
+        <p class="zone-tag">Formato</p>
+        <div class="body">
+          <h2>Como costuma aparecer</h2>
+          <p>Em texto contextualizado. O enunciado descreve um processo industrial, uma notícia, um problema ambiental ou um objeto do dia a dia, e a pergunta exige <strong>interpretar o fenômeno químico por trás</strong>. É comum vir junto uma tabela de potenciais de redução — ou seja, a prova entrega o dado e cobra o raciocínio, não a memorização.</p>
+          <p>Também aparece dentro de temas maiores de Ciências da Natureza: sustentabilidade, descarte de pilhas, energias renováveis e conservação de materiais.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Recorrências</p>
+        <div class="body">
+          <h2>O que mais é cobrado</h2>
+          <ul class="dash">
+            <li><strong>Identificar quem oxida e quem reduz</strong> numa situação concreta, muitas vezes pelo NOX.</li>
+            <li><strong>Reconhecer ânodo, cátodo e o sentido do fluxo</strong> de elétrons num esquema de pilha.</li>
+            <li><strong>Usar a tabela de potenciais</strong> para calcular a ddp e decidir se a reação é espontânea.</li>
+            <li><strong>Corrosão e proteção de metais</strong> — metal de sacrifício, galvanização, proteção catódica.</li>
+            <li><strong>Eletrólise</strong> — obtenção de metais, galvanoplastia e produtos da salmoura.</li>
+            <li><strong>Baterias e meio ambiente</strong> — recarga, vida útil, metais pesados e descarte.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Questão resolvida<br>ENEM 2015</p>
+        <div class="body">
+          <h2>A lata amassada</h2>
+
+          <div class="tbl-wrap" style="margin-bottom:1.4rem">
+            <table>
+              <caption>Resumo do enunciado</caption>
+              <tbody>
+                <tr><td style="white-space:normal;font-family:var(--f-body);font-size:1rem;line-height:1.6;padding:1rem">Latas de conserva são feitas de <strong>folha de flandres</strong>: chapa de aço (ferro) revestida por uma camada fina de estanho, metal bem mais resistente à oxidação, às vezes com uma camada extra de verniz por dentro. Pergunta-se por que <strong>não é recomendável comprar uma lata amassada</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="slab" style="margin-bottom:1.4rem">
+            <p class="zone-tag">Alternativa correta · B</p>
+            <p style="margin:0">O amassado pode romper a camada protetora, <strong>expondo o ferro à corrosão</strong> e permitindo a contaminação do alimento.</p>
+          </div>
+
+          <p><strong>Justificativa.</strong> O estanho tem maior potencial de redução que o ferro, então resiste bem à oxidação e funciona como uma <em class="hl">barreira</em> entre o aço e o ambiente. Enquanto a camada está inteira, o ferro não encosta no oxigênio nem na umidade e a lata se conserva.</p>
+          <p>Ao amassar, a camada de estanho trinca e o ferro fica exposto. A partir daí forma-se uma pilha de corrosão: o ferro oxida (Fe → Fe²⁺ + 2e⁻), a lata enferruja por dentro e o alimento pode ser contaminado. Não é uma questão estética — é <strong>segurança alimentar</strong> explicada por oxirredução.</p>
+
+          <div class="note" style="margin-top:1.6rem">
+            <span class="zone-tag">O detalhe que separa 800 de 1000</span>
+            <p>O estanho protege só <strong>enquanto está inteiro</strong>, porque ele é <em>menos</em> reativo que o ferro. É o oposto do prego galvanizado: ali o zinco é <em>mais</em> reativo e, mesmo arranhado, continua oxidando no lugar do ferro (metal de sacrifício). Na folha de flandres arranhada acontece o contrário — o ferro exposto vira ânodo ao lado do estanho e chega a corroer <strong>mais rápido</strong> do que corroeria sozinho. Comparar os potenciais explica por que dois revestimentos parecidos se comportam de formas opostas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Estratégia</p>
+        <div class="body">
+          <h2>Três atalhos na hora da prova</h2>
+          <ol class="steps">
+            <li><strong>Ache o metal mais reativo primeiro.</strong> Menor potencial de redução = quem oxida = ânodo = polo negativo. Metade das alternativas cai por aí.</li>
+            <li><strong>ddp = E°(cátodo) − E°(ânodo).</strong> Positivo, é espontânea (pilha). Negativo, só acontece forçada (eletrólise).</li>
+            <li><strong>No fio, o elétron sempre vai do ânodo para o cátodo.</strong> Na solução, quem se move são os íons — trocar essas duas coisas é o erro mais cobrado.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot"><span>03 · ENEM</span><span>Próximo canal → 04 Preparação</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 04 · PREPARAÇÃO ══════════════ -->
+<article class="ch" id="preparacao">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">04</div>
+        <div>
+          <h1>Preparação para a prática</h1>
+          <p class="lede">As seis perguntas respondidas antes de furar o limão — e uma calculadora para prever a ddp de qualquer par de metais.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Perguntas</dt><dd>6</dd></div>
+        <div><dt>Par previsto</dt><dd>Zn / Cu</dd></div>
+        <div><dt>ddp teórica</dt><dd>1,10 V</dd></div>
+        <div><dt>Esperado no limão</dt><dd>0,7 – 1,0 V</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="rows">
+
+        <div class="row">
+          <div class="row-n">01</div>
+          <div><div class="row-name">O que é uma pilha?</div></div>
+          <div class="row-def"><p>Dispositivo que gera corrente elétrica a partir de uma reação de oxirredução espontânea. Tem dois eletrodos de materiais diferentes, um eletrólito conduzindo íons e um fio externo por onde passam os elétrons — e é nesse trajeto que colocamos a lâmpada, o LED ou o multímetro.</p></div>
+          <span class="lbl">Conceito</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">02</div>
+          <div><div class="row-name">O que provoca o movimento dos elétrons?</div></div>
+          <div class="row-def"><p>A <strong>diferença de potencial</strong> entre os dois metais. Um deles tem muito mais tendência a perder elétrons que o outro, e esse desequilíbrio funciona como um desnível: assim como a água desce de onde está mais alto, os elétrons escorrem do eletrodo de menor potencial de redução para o de maior potencial, pelo fio.</p></div>
+          <span class="lbl">ddp</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">03</div>
+          <div><div class="row-name">Qual eletrodo sofre oxidação?</div></div>
+          <div class="row-def"><p>O <strong>ânodo</strong> — o metal mais reativo, de menor potencial de redução. Na nossa montagem é o <strong>zinco</strong>, que perde elétrons (Zn → Zn²⁺ + 2e⁻), vira íon e se dissolve aos poucos no suco. É o polo negativo.</p></div>
+          <span class="lbl lbl--ox">Zn · ânodo</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">04</div>
+          <div><div class="row-name">Qual eletrodo sofre redução?</div></div>
+          <div class="row-def"><p>O <strong>cátodo</strong> — o metal menos reativo, de maior potencial de redução: o <strong>cobre</strong>. Quem de fato recebe os elétrons são os íons H⁺ do ácido cítrico, que se juntam formando gás hidrogênio (2H⁺ + 2e⁻ → H₂) — por isso às vezes aparecem bolinhas na superfície do cobre. É o polo positivo.</p></div>
+          <span class="lbl lbl--red">Cu · cátodo</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">05</div>
+          <div><div class="row-name">Qual é a função do eletrólito?</div></div>
+          <div class="row-def"><p>Fechar o circuito por dentro. O fio conduz elétrons, mas dentro da fruta quem carrega a carga são os <strong>íons</strong>: o ácido cítrico fornece esses íons livres, permitindo que a carga circule e mantendo a solução eletricamente neutra. Sem eletrólito, o elétron sai do zinco, chega ao cobre e a pilha trava em instantes.</p></div>
+          <span class="lbl">Ácido cítrico</span>
+        </div>
+
+        <div class="row">
+          <div class="row-n">06</div>
+          <div><div class="row-name">O que esperamos observar?</div></div>
+          <div class="row-def"><p>Uma ddp pequena, de <strong>0,7 a 1,0 V</strong> por limão — abaixo dos 1,10 V teóricos do par Zn/Cu, porque o suco é um eletrólito fraco e a resistência interna é alta. Esperamos o ponteiro sair do zero, corrente baixíssima (microampères) e um LED que só acende com <strong>vários limões em série</strong>. E esperamos variação conforme a distância entre os eletrodos e o quanto o limão foi amassado.</p></div>
+          <span class="lbl">Hipótese</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Ferramenta</p>
+        <div class="body">
+          <h2>Calculadora de ddp</h2>
+          <p>Escolha dois eletrodos. A regra é <span class="chem">E°pilha = E°cátodo − E°ânodo</span>, e a espécie de <strong>menor</strong> potencial de redução é sempre a que oxida.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1.4rem">
+        <div class="panel-row">
+          <div class="panel-cell"><label for="m1">Eletrodo A</label><select id="m1"></select></div>
+          <div class="panel-cell"><label for="m2">Eletrodo B</label><select id="m2"></select></div>
+        </div>
+        <div class="panel-out">
+          <div class="big" id="ddp">1,10 V</div>
+          <p id="ddpnote"></p>
+        </div>
+      </div>
+
+      <div class="tbl-wrap" style="margin-top:1.4rem">
+        <table>
+          <caption>Potenciais padrão de redução · 25 °C</caption>
+          <thead><tr><th>Semirreação</th><th style="text-align:right">E° (V)</th><th>Tendência</th></tr></thead>
+          <tbody id="etab"></tbody>
+        </table>
+      </div>
+      <p class="ex" style="margin-top:.7rem">Quanto mais alto na tabela, maior a vontade de ganhar elétrons. Quanto mais baixo, maior a vontade de perder.</p>
+    </section>
+
+    <div class="foot"><span>04 · Preparação</span><span>Próximo canal → 05 Prática</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 05 · PRÁTICA ══════════════ -->
+<article class="ch" id="pratica">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">05</div>
+        <div>
+          <h1>Registro da aula prática</h1>
+          <p class="lede">Montagem, medições, o que deu errado e o que os números nos ensinaram — inclusive quando eles se contradisseram.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Rodadas</dt><dd>2</dd></div>
+        <div><dt>Medições</dt><dd>4</dd></div>
+        <div><dt>Máx.</dt><dd>0,800 V</dd></div>
+        <div><dt>Mín.</dt><dd>0,400 V</dd></div>
+        <div><dt>Instrumento</dt><dd>multímetro digital · DC V</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="zone-head">
+        <p class="zone-tag">Materiais</p>
+        <div>
+          <div class="cols">
+            <div>
+              <ul class="dash">
+                <li>1 limão</li>
+                <li>1 maçã</li>
+                <li>1 barra de zinco</li>
+                <li>1 prego de zinco galvanizado</li>
+              </ul>
+            </div>
+            <div>
+              <ul class="dash">
+                <li>1 barra de cobre</li>
+                <li>1 fio de cobre</li>
+                <li>Garras jacaré e cabos</li>
+                <li>Multímetro digital</li>
+              </ul>
+            </div>
+            <div class="slot"><b>Foto 01 · materiais</b>Trocar por &lt;img src="fotos/materiais.jpg" alt="Materiais do experimento"&gt;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Procedimento</p>
+        <div class="body">
+          <h2>Como montamos</h2>
+          <ol class="steps">
+            <li>Amassamos o limão sobre a bancada, sem romper a casca, para soltar o suco por dentro — mais suco em contato significa mais íons circulando.</li>
+            <li>Espetamos a barra de zinco e a de cobre a cerca de 2 cm uma da outra, sem deixar os metais se tocarem (isso curto-circuitaria a pilha).</li>
+            <li>Prendemos uma garra jacaré em cada eletrodo e ligamos os cabos ao multímetro na escala de tensão contínua.</li>
+            <li>Anotamos a leitura com o limão sozinho.</li>
+            <li>Repetimos acrescentando a maçã ao circuito, para testar o efeito de um segundo eletrólito.</li>
+            <li>Refizemos todo o procedimento numa segunda rodada, para conferir se os valores se mantinham.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="cols" style="margin-top:1.6rem">
+        <div class="slot"><b>Foto 02 · montagem</b>Trocar por &lt;img src="fotos/montagem.jpg" alt="Eletrodos espetados no limão"&gt;</div>
+        <div class="slot"><b>Foto 03 · leitura</b>Trocar por &lt;img src="fotos/multimetro.jpg" alt="Multímetro mostrando a tensão"&gt;</div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Medições</p>
+        <div class="body">
+          <h2>O que testamos</h2>
+          <p>As duas rodadas partiram da mesma hipótese: <strong>acrescentar um segundo eletrólito ao circuito aumentaria a tensão medida</strong>. Os valores estão como saíram do multímetro, em volts.</p>
+        </div>
+      </div>
+
+      <div class="chart" style="margin-top:1.6rem">
+        <svg viewBox="0 0 620 260" role="img" aria-label="Gráfico de barras das quatro medições: rodada 1 caiu de 0,800 para 0,400 volt; rodada 2 subiu de 0,445 para 0,755 volt.">
+          <!-- grade -->
+          <line class="g-grid" x1="52" y1="30"  x2="600" y2="30"/>
+          <line class="g-grid" x1="52" y1="75"  x2="600" y2="75"/>
+          <line class="g-grid" x1="52" y1="120" x2="600" y2="120"/>
+          <line class="g-grid" x1="52" y1="165" x2="600" y2="165"/>
+          <line class="g-axis" x1="52" y1="210" x2="600" y2="210"/>
+          <line class="g-axis" x1="52" y1="30"  x2="52"  y2="210"/>
+
+          <text class="g-txt" x="46" y="33"  text-anchor="end">1,00</text>
+          <text class="g-txt" x="46" y="78"  text-anchor="end">0,75</text>
+          <text class="g-txt" x="46" y="123" text-anchor="end">0,50</text>
+          <text class="g-txt" x="46" y="168" text-anchor="end">0,25</text>
+          <text class="g-txt" x="46" y="213" text-anchor="end">0,00</text>
+          <text class="g-txt" x="12" y="120" text-anchor="middle" transform="rotate(-90 12 120)">tensão (V)</text>
+
+          <!-- rodada 1 -->
+          <rect x="92"  y="66"  width="76" height="144" fill="var(--blue)"/>
+          <rect x="192" y="138" width="76" height="72"  fill="var(--blue)" opacity=".55"/>
+          <text class="g-val" x="130" y="58"  text-anchor="middle">0,800</text>
+          <text class="g-val" x="230" y="130" text-anchor="middle">0,400</text>
+          <text class="g-txt" x="130" y="226" text-anchor="middle">1 limão</text>
+          <text class="g-txt" x="230" y="226" text-anchor="middle">limão + maçã</text>
+          <text class="g-txt" x="180" y="246" text-anchor="middle" style="letter-spacing:.16em">RODADA 1 · CAIU</text>
+
+          <!-- rodada 2 -->
+          <rect x="372" y="130" width="76" height="80"  fill="var(--rust)" opacity=".55"/>
+          <rect x="472" y="74"  width="76" height="136" fill="var(--rust)"/>
+          <text class="g-val" x="410" y="122" text-anchor="middle">0,445</text>
+          <text class="g-val" x="510" y="66"  text-anchor="middle">0,755</text>
+          <text class="g-txt" x="410" y="226" text-anchor="middle">1 limão</text>
+          <text class="g-txt" x="510" y="226" text-anchor="middle">limão + maçã</text>
+          <text class="g-txt" x="460" y="246" text-anchor="middle" style="letter-spacing:.16em">RODADA 2 · SUBIU</text>
+
+          <line class="g-grid" x1="320" y1="30" x2="320" y2="240" stroke-dasharray="3 4"/>
+        </svg>
+      </div>
+
+      <div class="cols" style="margin-top:1.8rem">
+        <div>
+          <div class="tbl-wrap">
+            <table>
+              <caption>Rodada 1</caption>
+              <thead><tr><th>Montagem</th><th style="text-align:right">Tensão (V)</th></tr></thead>
+              <tbody>
+                <tr><td>1 limão</td><td class="n">0,800</td></tr>
+                <tr><td>1 limão + 1 maçã</td><td class="n">0,400</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ex" style="margin-top:.6rem">A tensão <b>caiu</b> pela metade — hipótese não confirmada.</p>
+        </div>
+        <div>
+          <div class="tbl-wrap">
+            <table>
+              <caption>Rodada 2</caption>
+              <thead><tr><th>Montagem</th><th style="text-align:right">Tensão (V)</th></tr></thead>
+              <tbody>
+                <tr><td>1 limão</td><td class="n">0,445</td></tr>
+                <tr><td>1 limão + 1 maçã</td><td class="n">0,755</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ex" style="margin-top:.6rem">A tensão <b>subiu</b> quase 70% — hipótese confirmada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Resultados</p>
+        <div class="body">
+          <h2>O que os números ensinaram</h2>
+          <p>A comparação entre as rodadas foi, sem querer, a parte mais interessante do experimento: <strong>a mesma manipulação produziu resultados contrários</strong>. Isso não invalida a prática — mostra que a tensão de uma pilha de fruta depende de mais variáveis do que a nossa hipótese previa.</p>
+          <p>A explicação mais provável está em <strong>como as duas frutas foram ligadas</strong>. Em <em>série</em> (o cobre de uma ligado ao zinco da outra), as ddp se somam e a tensão sobe — foi o caso da rodada 2. Em <em>paralelo</em>, ou quando o segundo eletrólito entra como caminho alternativo, a tensão não soma e pode até cair pela resistência adicional — o cenário compatível com a rodada 1.</p>
+          <p>Outros fatores que interferiram:</p>
+          <ul class="dash">
+            <li><strong>Contato dos eletrodos.</strong> Mais área metálica dentro do suco = menor resistência interna = leitura maior.</li>
+            <li><strong>Óxido na superfície.</strong> Cobre e zinco oxidam com o uso; lixar antes de medir muda o valor.</li>
+            <li><strong>Acidez da fruta.</strong> O limão tem muito mais íons H⁺ livres que a maçã, então rende mais tensão sozinho.</li>
+            <li><strong>Distância entre eletrodos.</strong> Quanto mais perto (sem encostar), menor o caminho iônico e maior a leitura.</li>
+            <li><strong>Tempo de medição.</strong> A tensão cai devagar conforme o zinco em volta do eletrodo vai sendo consumido.</li>
+          </ul>
+          <p style="margin-top:1rem">Todas as medições ficaram abaixo dos <strong>1,10 V</strong> teóricos do par Zn/Cu. Era esperado: o valor tabelado vale para soluções padrão de 1 mol/L, e o suco de uma fruta está muito longe disso.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Dificuldades</p>
+        <div class="body">
+          <h2>O que deu trabalho</h2>
+          <ul class="dash">
+            <li>Manter o contato firme das garras nos eletrodos — qualquer folga fazia o valor oscilar ou zerar.</li>
+            <li>Escolher a escala certa no multímetro; na escala errada a leitura aparecia como zero.</li>
+            <li>Evitar que as barras se encostassem dentro da fruta, o que anulava a medição.</li>
+            <li>Reproduzir o mesmo valor duas vezes seguidas: a leitura mudava a cada nova espetada.</li>
+            <li>Conseguir corrente para acender o LED — a ddp aparecia no multímetro, mas a corrente da fruta é baixa demais para um LED comum sozinho.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Conclusões</p>
+        <div class="body">
+          <h2>O que a equipe concluiu</h2>
+          <p>O limão funciona como pilha porque o ácido cítrico é um eletrólito: ele fornece os íons que fecham o circuito por dentro da fruta. A energia, porém, <strong>não vem do limão</strong> — vem da diferença de reatividade entre o zinco e o cobre. A fruta é o meio, não o combustível: com dois eletrodos do mesmo metal, a ddp seria praticamente zero por mais ácida que fosse.</p>
+          <p>Confirmamos na prática o que estudamos na teoria: o zinco, de menor potencial de redução, sofre oxidação e é o ânodo, polo negativo; o cobre é o cátodo, polo positivo, onde os íons H⁺ recebem elétrons. E aprendemos algo que a teoria sozinha não ensina — em experimento, <strong>uma medição isolada não prova nada</strong>. Foi a repetição que revelou que a montagem do circuito importava mais que a quantidade de eletrólito.</p>
+          <p>Se refizéssemos, padronizaríamos o tipo de ligação (série ou paralelo), lixaríamos os eletrodos antes de cada medida e faríamos três leituras por montagem para tirar a média.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Vídeo</p>
+        <div class="body">
+          <h2>A pilha funcionando</h2>
+          <p>Vídeo de 2 a 4 minutos com a montagem, os materiais, o funcionamento da pilha e a explicação de onde vêm os elétrons, qual metal oxida, qual reduz e qual é a função do limão.</p>
+          <div class="slot" style="margin:1.2rem 0"><b>Vídeo · substituir pelo link da equipe</b>Trocar o endereço do botão abaixo pelo link do YouTube ou do Google Drive, com acesso liberado.</div>
+          <p><a class="btn" id="video" href="#/pratica">▶ Assistir ao experimento</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot"><span>05 · Prática</span><span>Próximo canal → 06 Desafio</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 06 · DESAFIO ══════════════ -->
+<article class="ch" id="desafio">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">06</div>
+        <div>
+          <h1>Desafio final</h1>
+          <p class="lede">Três questões para a outra equipe. Clique na alternativa que achar certa — o comentário aparece na hora, e o gabarito completo está no fim.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Questões</dt><dd>3</dd></div>
+        <div><dt>Alternativas</dt><dd>4 por questão</dd></div>
+        <div><dt>Gabarito</dt><dd>comentado</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <p class="score" id="score">Acertos: 0 de 3</p>
+
+      <div class="q" data-q="1" data-right="C">
+        <div class="q-head"><span>Questão 01</span><span>Conceitos de pilha</span></div>
+        <p class="q-stem">Uma pilha de Daniell é montada com um eletrodo de zinco em solução de ZnSO₄ e um de cobre em solução de CuSO₄, unidos por ponte salina. Depois de alguns dias funcionando, qual afirmação está <strong>correta</strong>?</p>
+        <button class="alt" data-alt="A"><b>A</b><span>A placa de zinco ganha massa, porque recebe os elétrons vindos do cobre.</span></button>
+        <button class="alt" data-alt="B"><b>B</b><span>Os elétrons atravessam a ponte salina, indo do cobre para o zinco.</span></button>
+        <button class="alt" data-alt="C"><b>C</b><span>A placa de zinco perde massa: ela é o ânodo, sofre oxidação e é o polo negativo.</span></button>
+        <button class="alt" data-alt="D"><b>D</b><span>Os dois eletrodos sofrem oxidação ao mesmo tempo, e é por isso que há corrente.</span></button>
+        <p class="fb"></p>
+      </div>
+
+      <div class="q" data-q="2" data-right="B">
+        <div class="q-head"><span>Questão 02</span><span>Eletrólise</span></div>
+        <p class="q-stem">Uma joalheria quer banhar a ouro um anel de prata, usando uma cuba com íons Au³⁺ ligada a uma fonte de corrente contínua. Para que o ouro se deposite sobre o anel, a que polo ele deve ser ligado — e por quê?</p>
+        <button class="alt" data-alt="A"><b>A</b><span>Ao polo positivo, para que o anel perca elétrons e atraia o ouro.</span></button>
+        <button class="alt" data-alt="B"><b>B</b><span>Ao polo negativo, funcionando como cátodo: ali os íons Au³⁺ recebem elétrons e se reduzem a ouro metálico.</span></button>
+        <button class="alt" data-alt="C"><b>C</b><span>A qualquer polo, já que a corrente contínua percorre a cuba inteira do mesmo jeito.</span></button>
+        <button class="alt" data-alt="D"><b>D</b><span>Ao polo negativo, porque nele ocorre a oxidação do ouro presente na solução.</span></button>
+        <p class="fb"></p>
+      </div>
+
+      <div class="q" data-q="3" data-right="A">
+        <div class="q-head"><span>Questão 03</span><span>Cálculo de ddp</span></div>
+        <p class="q-stem">Considere <span class="chem">E°(Ag⁺/Ag) = +0,80 V</span> e <span class="chem">E°(Ni²⁺/Ni) = −0,25 V</span>. Montando uma pilha com esses dois eletrodos em condições padrão, qual é a ddp e qual metal sofre oxidação?</p>
+        <button class="alt" data-alt="A"><b>A</b><span>1,05 V, com o níquel sofrendo oxidação.</span></button>
+        <button class="alt" data-alt="B"><b>B</b><span>1,05 V, com a prata sofrendo oxidação.</span></button>
+        <button class="alt" data-alt="C"><b>C</b><span>0,55 V, com o níquel sofrendo oxidação.</span></button>
+        <button class="alt" data-alt="D"><b>D</b><span>−1,05 V, e por isso a reação não é espontânea.</span></button>
+        <p class="fb"></p>
+      </div>
+    </section>
+
+    <section class="zone">
+      <div class="zone-head">
+        <p class="zone-tag">Gabarito<br>comentado</p>
+        <div class="body">
+          <h2>As respostas, com o porquê</h2>
+
+          <h3 style="margin-top:1.4rem">01 · Alternativa C</h3>
+          <p>O zinco tem potencial de redução menor (−0,76 V) que o cobre (+0,34 V), então é ele quem perde elétrons: Zn → Zn²⁺ + 2e⁻. Perdendo átomos para a solução, a placa <strong>perde massa</strong> — enquanto a de cobre ganha, pelo depósito de Cu⁰. Por ser a fonte dos elétrons, o zinco é o polo negativo. A e D invertem os papéis; a B traz o erro mais clássico do conteúdo: elétron não passa pela ponte salina, ele vai pelo fio externo. Pela ponte circulam apenas <strong>íons</strong>, equilibrando as cargas das semicelas.</p>
+
+          <h3 style="margin-top:1.4rem">02 · Alternativa B</h3>
+          <p>Na eletrólise, a peça a ser banhada é sempre o <strong>cátodo</strong>, ligado ao polo negativo da fonte. É ali que chegam os elétrons, e são eles que reduzem os íons Au³⁺ a ouro metálico (Au³⁺ + 3e⁻ → Au⁰), formando a camada sobre o anel. A alternativa D chega ao polo certo pelo motivo errado — no cátodo ocorre redução, nunca oxidação. Atenção: na eletrólise os polos são invertidos em relação à pilha, mas a regra "cátodo = redução" nunca muda.</p>
+
+          <h3 style="margin-top:1.4rem">03 · Alternativa A</h3>
+          <p>Maior potencial de redução reduz: a prata é o cátodo, o níquel é o ânodo. Aplicando E°pilha = E°cátodo − E°ânodo = (+0,80) − (−0,25) = <strong>+1,05 V</strong>. O sinal positivo confirma reação espontânea — é uma pilha de verdade. A alternativa C atrai quem <em>soma</em> em vez de subtrair, esquecendo que subtrair um negativo aumenta o resultado; a D erra sinal e conclusão.</p>
+
+          <p style="margin-top:1.8rem"><a class="btn" href="#/inicio">↑ Voltar ao canal 00</a></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot"><span>06 · Desafio final</span><span>Cleyton · Gustavo Ramos · Davi Freitas · Guilherme Bruno</span></div>
+  </div>
+</article>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var CH = ["inicio","glossario","aplicacoes","enem","preparacao","pratica","desafio"];
+
+  function current(){
+    var id = (location.hash || "").replace("#/","");
+    return CH.indexOf(id) === -1 ? "inicio" : id;
+  }
+
+  function paint(){
+    var id = current();
+    CH.forEach(function(c){
+      var el = document.getElementById(c);
+      if(el) el.classList.toggle("on", c === id);
+    });
+    var links = document.querySelectorAll(".ch-link");
+    for(var i=0;i<links.length;i++){
+      if(links[i].getAttribute("href") === "#/" + id){
+        links[i].setAttribute("aria-current","page");
+        if(links[i].scrollIntoView) links[i].scrollIntoView({ block:"nearest", inline:"nearest" });
+      } else {
+        links[i].removeAttribute("aria-current");
+      }
+    }
+    window.scrollTo(0,0);
+    trace();
+    if(id === "inicio") volt();
+  }
+
+  window.addEventListener("hashchange", paint);
+
+  /* setas do teclado trocam de canal */
+  document.addEventListener("keydown", function(e){
+    if(e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target.tagName;
+    if(t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+    var i = CH.indexOf(current());
+    if(e.key === "ArrowRight" && i < CH.length - 1) location.hash = "#/" + CH[i+1];
+    if(e.key === "ArrowLeft"  && i > 0)             location.hash = "#/" + CH[i-1];
+  });
+
+  /* cursor de posição na margem */
+  var dot = document.getElementById("dot"), pct = document.getElementById("pct");
+  function trace(){
+    if(!dot) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(window.scrollY / h, 1) : 0;
+    dot.style.top = (p * 100) + "%";
+    pct.style.top = (p * 100) + "%";
+    pct.textContent = Math.round(p * 100) + "%";
+  }
+  window.addEventListener("scroll", trace, { passive:true });
+  window.addEventListener("resize", trace);
+
+  /* leitura do multímetro */
+  var voltDone = false;
+  function volt(){
+    var el = document.getElementById("volt");
+    if(!el || voltDone) return;
+    voltDone = true;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent = "0,94"; return; }
+    var t0 = null;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / 1300, 1);
+      el.textContent = (0.94 * (1 - Math.pow(1 - p, 3))).toFixed(2).replace(".", ",");
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- glossário ---------- */
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#rows .row"));
+  var busca = document.getElementById("busca");
+  var cnt = document.getElementById("cnt");
+  var empty = document.getElementById("empty");
+  var botoes = Array.prototype.slice.call(document.querySelectorAll(".filter button"));
+  var cat = "todos";
+
+  function clean(s){
+    return s.toLowerCase().normalize("NFD").split("").filter(function(c){
+      var k = c.charCodeAt(0); return k < 768 || k > 879;
+    }).join("");
+  }
+
+  function filtra(){
+    var q = clean(busca ? busca.value.trim() : "");
+    var n = 0;
+    rows.forEach(function(r){
+      var okc = cat === "todos" || r.getAttribute("data-cat") === cat;
+      var okt = !q || clean(r.textContent).indexOf(q) !== -1;
+      var on = okc && okt;
+      r.classList.toggle("off", !on);
+      if(on) n++;
+    });
+    if(cnt) cnt.textContent = n + " / " + rows.length;
+    if(empty) empty.style.display = n ? "none" : "block";
+  }
+
+  if(busca) busca.addEventListener("input", filtra);
+  botoes.forEach(function(b){
+    b.addEventListener("click", function(){
+      cat = b.getAttribute("data-cat");
+      botoes.forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
+      filtra();
+    });
+  });
+  if(rows.length) filtra();
+
+  /* ---------- calculadora de ddp ---------- */
+  var M = [
+    { k:"Au", n:"Ouro (Au³⁺/Au)",      e: 1.50, h:"Au³⁺ + 3e⁻ → Au" },
+    { k:"Ag", n:"Prata (Ag⁺/Ag)",      e: 0.80, h:"Ag⁺ + e⁻ → Ag" },
+    { k:"Cu", n:"Cobre (Cu²⁺/Cu)",     e: 0.34, h:"Cu²⁺ + 2e⁻ → Cu" },
+    { k:"H",  n:"Hidrogênio (H⁺/H₂)",  e: 0.00, h:"2H⁺ + 2e⁻ → H₂" },
+    { k:"Pb", n:"Chumbo (Pb²⁺/Pb)",    e:-0.13, h:"Pb²⁺ + 2e⁻ → Pb" },
+    { k:"Sn", n:"Estanho (Sn²⁺/Sn)",   e:-0.14, h:"Sn²⁺ + 2e⁻ → Sn" },
+    { k:"Ni", n:"Níquel (Ni²⁺/Ni)",    e:-0.25, h:"Ni²⁺ + 2e⁻ → Ni" },
+    { k:"Fe", n:"Ferro (Fe²⁺/Fe)",     e:-0.44, h:"Fe²⁺ + 2e⁻ → Fe" },
+    { k:"Zn", n:"Zinco (Zn²⁺/Zn)",     e:-0.76, h:"Zn²⁺ + 2e⁻ → Zn" },
+    { k:"Al", n:"Alumínio (Al³⁺/Al)",  e:-1.66, h:"Al³⁺ + 3e⁻ → Al" },
+    { k:"Mg", n:"Magnésio (Mg²⁺/Mg)",  e:-2.37, h:"Mg²⁺ + 2e⁻ → Mg" },
+    { k:"Li", n:"Lítio (Li⁺/Li)",      e:-3.04, h:"Li⁺ + e⁻ → Li" }
+  ];
+
+  function sinal(v){ return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(2).replace(".", ","); }
+
+  var s1 = document.getElementById("m1"), s2 = document.getElementById("m2");
+  var saida = document.getElementById("ddp"), nota = document.getElementById("ddpnote");
+
+  if(s1 && s2){
+    M.forEach(function(m, i){
+      var o = document.createElement("option");
+      o.value = String(i); o.textContent = m.n;
+      s1.appendChild(o); s2.appendChild(o.cloneNode(true));
+    });
+    for(var i=0;i<M.length;i++){
+      if(M[i].k === "Zn") s1.value = String(i);
+      if(M[i].k === "Cu") s2.value = String(i);
+    }
+
+    var calc = function(){
+      var a = M[Number(s1.value)], b = M[Number(s2.value)];
+      if(a.k === b.k){
+        saida.textContent = "0,00 V";
+        nota.innerHTML = "Dois eletrodos do <strong>mesmo</strong> material não geram ddp: sem diferença de tendência, não há para onde o elétron ir. É por isso que a pilha de limão precisa de dois metais diferentes.";
+        return;
+      }
+      var cato = a.e > b.e ? a : b;
+      var ano  = a.e > b.e ? b : a;
+      var d = cato.e - ano.e;
+      saida.textContent = d.toFixed(2).replace(".", ",") + " V";
+      nota.innerHTML =
+        "<strong>" + ano.k + "</strong> oxida — ânodo, polo −, E° = " + sinal(ano.e) + " V. " +
+        "<strong>" + cato.k + "</strong> reduz — cátodo, polo +, E° = " + sinal(cato.e) + " V. " +
+        "Como " + sinal(cato.e) + " − (" + sinal(ano.e) + ") = +" + d.toFixed(2).replace(".", ",") +
+        " V é positivo, a reação é <strong>espontânea</strong> e funciona como pilha.";
+    };
+    s1.addEventListener("change", calc);
+    s2.addEventListener("change", calc);
+    calc();
+  }
+
+  var etab = document.getElementById("etab");
+  if(etab){
+    M.forEach(function(m){
+      var tend = m.e > 0.2 ? "reduz com facilidade" : (m.e > -0.5 ? "intermediário" : "oxida com facilidade");
+      var cor  = m.e > 0.2 ? "var(--blue-ink)" : (m.e > -0.5 ? "var(--ink-3)" : "var(--rust-ink)");
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + m.h + "</td><td class='n'>" + sinal(m.e) + "</td><td style='color:" + cor + "'>" + tend + "</td>";
+      etab.appendChild(tr);
+    });
+  }
+
+  /* ---------- desafio ---------- */
+  var COM = {
+    "1":"O zinco tem menor potencial de redução, então é ele que perde elétrons e se dissolve — perdendo massa. Elétron nenhum passa pela ponte salina: por ela circulam apenas íons.",
+    "2":"A peça a ser banhada é o cátodo, ligado ao polo negativo. Os elétrons chegam nela e reduzem os íons Au³⁺ a ouro metálico, que se deposita na superfície.",
+    "3":"E°pilha = E°cátodo − E°ânodo = (+0,80) − (−0,25) = +1,05 V. A prata reduz, o níquel oxida, e o sinal positivo indica reação espontânea."
+  };
+  var feitas = {};
+  var score = document.getElementById("score");
+
+  Array.prototype.slice.call(document.querySelectorAll(".q")).forEach(function(q){
+    var certa = q.getAttribute("data-right");
+    var id = q.getAttribute("data-q");
+    var fb = q.querySelector(".fb");
+    var alts = Array.prototype.slice.call(q.querySelectorAll(".alt"));
+
+    alts.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        if(feitas[id] !== undefined) return;
+        var acertou = btn.getAttribute("data-alt") === certa;
+        feitas[id] = acertou;
+
+        alts.forEach(function(b){
+          b.disabled = true;
+          if(b.getAttribute("data-alt") === certa) b.classList.add("right");
+        });
+        if(!acertou) btn.classList.add("wrong");
+
+        fb.innerHTML = (acertou ? "<strong>Certo.</strong> " : "<strong>Não é essa — a correta é a " + certa + ".</strong> ") + COM[id];
+        fb.classList.add("on");
+
+        var acertos = Object.keys(feitas).filter(function(k){ return feitas[k]; }).length;
+        if(score) score.textContent = "Acertos: " + acertos + " de 3";
+      });
+    });
+  });
+
+  paint();
+})();
+</script>
