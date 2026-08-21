@@ -667,6 +667,45 @@ select{
   font-weight:700; margin-bottom:.4rem; transform:rotate(-1deg);
 }
 
+/* ─────────── GRAVACAO COLADA NA FOLHA ─────────── */
+.filme{
+  display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:clamp(1.4rem,4vw,3rem); align-items:start;
+  margin:clamp(1.4rem,3vw,2.2rem) 0 0;
+}
+/* o video fica montado num pedaco de papel, preso com fita */
+.filme-mount{
+  position:relative; justify-self:start;
+  padding:.85rem .85rem 1rem; background:var(--paper-2);
+  border:1px solid var(--line); box-shadow:var(--paper-lift);
+  transform:rotate(-.9deg);
+}
+.filme-mount::before, .filme-mount::after{
+  content:""; position:absolute; z-index:3; width:96px; height:25px;
+  background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 2px, transparent 2px 6px);
+  border-left:1px solid var(--tape-edge); border-right:1px solid var(--tape-edge);
+  clip-path:polygon(0 8%, 5% 0, 96% 4%, 100% 96%, 4% 100%);
+}
+.filme-mount::before{ top:-12px; left:-17px;  transform:rotate(-27deg); }
+.filme-mount::after{  top:-12px; right:-17px; transform:rotate(27deg); }
+.filme-mount video{
+  display:block; width:min(320px, 68vw); height:auto; aspect-ratio:9 / 16;
+  background:#0B0A07; border:1px solid var(--line);
+}
+.filme-mount p{ max-width:min(320px,68vw); font-size:.9rem; margin:.6rem 0 0; }
+/* etiqueta escrita a mao embaixo do suporte */
+.filme-cap{
+  margin:.7rem 0 0; font-family:var(--f-hand); font-size:1.2rem; line-height:1.3;
+  color:var(--rust-ink); transform:rotate(-1.2deg); max-width:min(320px,68vw);
+}
+.filme-notas{ padding-top:.2rem; }
+@media (max-width: 760px){
+  .filme{ grid-template-columns:1fr; }
+  .filme-mount{ transform:none; justify-self:stretch; }
+  .filme-mount video, .filme-mount p, .filme-cap{ width:100%; max-width:100%; }
+}
+
 /* ─────────── CARIMBO CLICÁVEL ─────────── */
 .btn{
   display:inline-block; background:transparent; color:var(--rust);
@@ -746,6 +785,7 @@ select{
     <a class="ch-link" href="#/preparacao"><i>04</i>Preparação</a>
     <a class="ch-link" href="#/pratica"><i>05</i>Prática</a>
     <a class="ch-link" href="#/desafio"><i>06</i>Desafio</a>
+    <a class="ch-link" href="#/video"><i>07</i>Vídeo</a>
   </div>
   <div class="keys"><kbd>←</kbd><kbd>→</kbd>&nbsp;trocar</div>
 </nav>
@@ -1623,9 +1663,8 @@ select{
         <p class="zone-tag">Vídeo</p>
         <div class="body">
           <h2>A pilha funcionando</h2>
-          <p>Vídeo de 2 a 4 minutos com a montagem, os materiais, o funcionamento da pilha e a explicação de onde vêm os elétrons, qual metal oxida, qual reduz e qual é a função do limão.</p>
-          <div class="slot" style="margin:1.2rem 0"><b>Vídeo · substituir pelo link da equipe</b>Trocar o endereço do botão abaixo pelo link do YouTube ou do Google Drive, com acesso liberado.</div>
-          <p><a class="btn" id="video" href="#/pratica">▶ Assistir ao experimento</a></p>
+          <p>A gravação da bancada mostra a montagem, os materiais, a pilha funcionando e a explicação de onde vêm os elétrons, qual metal oxida, qual reduz e qual é a função do limão. Ela está inteira no canal seguinte.</p>
+          <p style="margin-top:1.4rem"><a class="btn" href="#/video">▶ Assistir no canal 07</a></p>
         </div>
       </div>
     </section>
@@ -1706,7 +1745,68 @@ select{
       </div>
     </section>
 
-    <div class="foot"><span>06 · Desafio final</span><span>Cleyton · Gustavo Ramos · Davi Freitas · Victor Morsoletto</span></div>
+    <div class="foot"><span>06 · Desafio final</span><span>Próximo canal → 07 Vídeo</span></div>
+  </div>
+</article>
+
+<!-- ══════════════ 07 · VÍDEO ══════════════ -->
+<article class="ch" id="video">
+  <div class="sheet">
+    <header class="cover">
+      <div class="cover-grid">
+        <div class="numeral">07</div>
+        <div>
+          <h1>A prática em vídeo</h1>
+          <p class="lede">A gravação da bancada, do jeito que saiu do celular: a montagem do circuito, o multímetro marcando e a explicação de quem oxida, quem reduz e o que o limão está fazendo no meio disso.</p>
+        </div>
+      </div>
+      <dl class="ficha">
+        <div><dt>Duração</dt><dd>4 min 31 s</dd></div>
+        <div><dt>Formato</dt><dd>vertical · 576 × 1024</dd></div>
+        <div><dt>Arquivo</dt><dd>86208.mp4 · 31,3 MB</dd></div>
+        <div><dt>Onde</dt><dd>bancada, aula presencial</dd></div>
+        <div><dt>Legendas</dt><dd>embutidas na imagem</dd></div>
+      </dl>
+    </header>
+
+    <section class="zone" style="border-top:0">
+      <div class="zone-head">
+        <p class="zone-tag">Gravação</p>
+        <div class="body">
+          <h2>A pilha funcionando</h2>
+          <p>O vídeo é o registro direto do que as folhas 04 e 05 descrevem no papel: o mesmo limão, a maçã da segunda rodada, os eletrodos espetados na fruta e o multímetro ligado nas garras. Vale assistir depois de ler a preparação — o que lá é previsão, aqui é leitura na tela do aparelho.</p>
+        </div>
+      </div>
+
+      <figure class="filme">
+        <div class="filme-mount">
+          <video controls preload="metadata" playsinline poster="video-capa.jpg" width="576" height="1024">
+            <source src="86208.mp4" type="video/mp4">
+            <p>Seu navegador não consegue tocar este vídeo aqui. <a href="86208.mp4" download>Baixe o arquivo</a> e abra no reprodutor do seu computador.</p>
+          </video>
+          <p class="filme-cap">Gravado na vertical, no celular, durante a aula.</p>
+        </div>
+
+        <figcaption class="filme-notas">
+          <h3>O que aparece na gravação</h3>
+          <ul class="dash">
+            <li><strong>Os materiais.</strong> Limão, barra de zinco, barra de cobre, garras jacaré e o multímetro digital — os mesmos listados na folha 05.</li>
+            <li><strong>A montagem.</strong> O limão amassado antes de furar, os dois eletrodos espetados a alguns centímetros um do outro e sem se tocarem.</li>
+            <li><strong>A leitura.</strong> O multímetro na escala de tensão contínua, marcando a ddp que a pilha de fruta consegue produzir.</li>
+            <li><strong>A explicação.</strong> Quem é o ânodo, quem é o cátodo, para que lado os elétrons andam no fio e por que o suco precisa estar ali.</li>
+          </ul>
+
+          <div class="note" style="margin-top:1.6rem">
+            <span class="zone-tag">Por que o valor não bate com 1,10 V</span>
+            <p>O par zinco/cobre vale <strong>1,10 V</strong> na tabela, mas isso é para soluções padrão de 1 mol/L. O suco de um limão está longe disso, e a resistência interna da fruta derruba o resto — por isso a leitura na tela fica na casa dos <strong>0,4 a 0,8 V</strong>. A folha 05 tem os números das duas rodadas.</p>
+          </div>
+
+          <p style="margin-top:1.8rem"><a class="btn" href="#/pratica">← Ver os números da prática</a></p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="foot"><span>07 · Vídeo</span><span>Cleyton · Gustavo Ramos · Davi Freitas · Victor Morsoletto</span></div>
   </div>
 </article>
 
@@ -1716,7 +1816,7 @@ select{
 (function(){
   "use strict";
 
-  var CH = ["inicio","glossario","aplicacoes","enem","preparacao","pratica","desafio"];
+  var CH = ["inicio","glossario","aplicacoes","enem","preparacao","pratica","desafio","video"];
 
   function current(){
     var id = (location.hash || "").replace("#/","");
